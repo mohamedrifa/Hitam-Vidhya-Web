@@ -12,7 +12,7 @@ const cardAnimation = {
 };
 
 
-const Blog = () => {
+const Blogs = () => {
   const navigate = useNavigate();
   return (
     <>
@@ -89,4 +89,4 @@ const Blog = () => {
   );
 };
 
-export default Blog;
+export default Blogs;

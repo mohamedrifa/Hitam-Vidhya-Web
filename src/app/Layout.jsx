@@ -1,8 +1,9 @@
 import React from 'react';
 import { Outlet } from 'react-router-dom';
-import Navbar from '../layout/navbar';
-import Footer from '../layout/footer';
-import DesktopFooter from '../layout/desktopfooter';
+import Navbar from '../layout/Navbar';
+import DesktopFooter from '../layout/DesktopFooter';
+import Footer from '../layout/Footer';
+
 
 const Layout = () => {
   return (
