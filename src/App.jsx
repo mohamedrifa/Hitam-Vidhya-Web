@@ -4,14 +4,14 @@ import { Routes, Route } from "react-router-dom";
 import Blogpage from "./app/blog-page/BlogPage";
 import Aboutuspage from "./app/about-us/Aboutus";
 import EnquiryPage from "./app/enquirypage/EnquiryPage";
-import Error404 from "./components/error-page/Error404";
+import Error404 from "./app/components/error-page/Error404";
 import PrivacyPolicy from "./app/privacy-policy/PrivacyPolicy";
 import CourseOverviewPage from "./app/overview/CourseOverviewPage";
-import ScrollToTop from './components/ScrollToTop'
+import ScrollToTop from './app/components/ScrollToTop'
 import AllCoursesPage from './app/all-courses/AllCoursesPage'
 
 import HomePage from "./app/HomePage";
-import Blogs from "./components/blog/Blogs";
+import Blogs from "./app/components/blog/Blogs";
 
 
 
