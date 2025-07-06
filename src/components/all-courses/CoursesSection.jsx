@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import carddata from '../overview-page/Courses-data.json';
+import carddata from '../overview-page/courses-data.json';
 import { useNavigate } from "react-router-dom";
 
 const coursesData = {

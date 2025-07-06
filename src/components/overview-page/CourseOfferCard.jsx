@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useParams } from "react-router-dom";
-import courseData from "./Courses-data.json";
+import courseData from "./courses-data.json";
 
 const CourseOfferCard = () => {
   const { id } = useParams(); // 'id' is the course name from the URL

@@ -13,12 +13,12 @@ const StepSection = () => {
     }
   }, [isInView, controls]);
 
-  const handlePlayVideo = () => {
-    if (videoRef.current) {
-      videoRef.current.play();
-      videoRef.current.muted = false;
-    }
-  };
+  // const handlePlayVideo = () => {
+  //   if (videoRef.current) {
+  //     videoRef.current.play();
+  //     videoRef.current.muted = false;
+  //   }
+  // };
 
   return (
     <motion.section

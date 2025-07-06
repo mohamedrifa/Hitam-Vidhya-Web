@@ -1,7 +1,8 @@
 import React from "react";
+import TermsContent from "./TermsContent";
+import TermsHeader from "./TermsHeader";
 
-import TermsHeader from "../../components/privacy-policy/TermsContent";
-import TermsContent from "../../components/privacy-policy/TermsHeader";
+
 
 
 const PrivacyPolicy = () =>{
