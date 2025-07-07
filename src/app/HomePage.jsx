@@ -6,6 +6,7 @@ import LearningPathways from './components/home-page/LearningPathways';
 import OurFocus from './components/home-page/OurFocus';
 import Testimonials from './components/home-page/Testimonials';
 import BlogSlider from './components/home-page/BlogSlider';
+import Provider from './util/Provider';
 
 
 
@@ -19,6 +20,8 @@ const HomePage = () => {
     <OurFocus/>
     <Testimonials />
     <BlogSlider/>
+
+  
     </>
   )
 }
