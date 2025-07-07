@@ -48,7 +48,7 @@ const CourseOfferCard = () => {
   ];
 
   const handleCopyLink = () => {
-    const courseLink = `${window.location.origin}/Course-Overview/${id}`;
+    const courseLink = `${window.location.origin}/course-overview/${id}`;
     navigator.clipboard
       .writeText(courseLink)
       .then(() => {

@@ -213,7 +213,7 @@ const CoursesSection = () => {
                     activeTab={activeTab}
                     isMobile
                     index={index}
-                    onClick={() => navigate(`/Course-Overview/${encodeURIComponent(course.name)}`)}
+                    onClick={() => navigate(`/course-overview/${encodeURIComponent(course.name)}`)}
                   />
                 ))}
             </div>
@@ -237,7 +237,7 @@ const CoursesSection = () => {
                 key={index}
                 course={course}
                 activeTab={activeTab}
-                onClick={() => navigate(`/Course-Overview/${encodeURIComponent(course.name)}`)}
+                onClick={() => navigate(`/course-overview/${encodeURIComponent(course.name)}`)}
               />
             ))}
           </motion.div>
