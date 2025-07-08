@@ -78,7 +78,6 @@ function BlogSlider() {
         what our happy clients have to say about their experiences with us.
       </p>
 
-      {/* ----------- mobile: horizontal scroll ----------- */}
       <div className="md:hidden overflow-x-auto scrollbar-hide">
         <div className="flex gap-6 flex-nowrap px-1">
           {blogs.map((blog) => (
