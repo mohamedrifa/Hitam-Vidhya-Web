@@ -8,9 +8,7 @@ const StepSection = () => {
   const controls = useAnimation();
 
   useEffect(() => {
-    if (isInView) {
-      controls.start("visible");
-    }
+    if (isInView) controls.start("visible");
   }, [isInView, controls]);
 
   return (
@@ -27,55 +25,43 @@ const StepSection = () => {
     >
       <motion.p
         className="text-green-600 text-lg font-semibold tracking-wider uppercase mb-2"
-        variants={{
-          hidden: { opacity: 0, y: 30 },
-          visible: { opacity: 1, y: 0 },
-        }}
+        variants={{ hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0 } }}
         transition={{ delay: 0.2 }}
       >
         Take the First Step
       </motion.p>
       <motion.h2
         className="text-3xl md:text-4xl font-extrabold text-gray-900 mb-2"
-        variants={{
-          hidden: { opacity: 0, y: 30 },
-          visible: { opacity: 1, y: 0 },
-        }}
+        variants={{ hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0 } }}
         transition={{ delay: 0.4 }}
       >
-        STEP INTO <br className="block md:hidden" />
+        STEP INTO <br className="block [@media(min-width:1051px)]:hidden" />
         A BRIGHTER FUTURE
       </motion.h2>
       <motion.p
         className="max-w-2xl mx-auto text-sm text-gray-600 mb-12"
-        variants={{
-          hidden: { opacity: 0, y: 30 },
-          visible: { opacity: 1, y: 0 },
-        }}
+        variants={{ hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0 } }}
         transition={{ delay: 0.6 }}
       >
-        Embrace new opportunities and elevate your potential with our
-        specialized programs. From personal growth to career advancement and
-        professional development, ignite your path to success today.
+        Embrace new opportunities and elevate your potential with our specialized programs.
+        From personal growth to career advancement and professional development, ignite
+        your path to success today.
       </motion.p>
-      <div className="hidden md:flex relative w-full h-[620px] items-center pr-24 justify-center pb-28">
+      <div className="hidden [@media(min-width:1051px)]:flex relative w-full h-[620px] items-center justify-center pb-28">
         <motion.img
           src="./vid-sec/Circle.png"
           alt="Circle Background"
-          className="absolute inset-0 m-auto w-[1500px] md:w-[1250px] z-0"
+          className="absolute inset-0 pl-24 m-auto w-[1500px] [@media(min-width:1051px)]:w-[1250px] z-0"
           animate={{ y: [0, -20, 0] }}
           transition={{ duration: 5, repeat: Infinity }}
         />
         <motion.div
           animate={{ y: [0, -20, 0] }}
           className="relative z-10 translate-x-2"
-          variants={{
-            hidden: { opacity: 0, y: 40 },
-            visible: { opacity: 1, y: 0 },
-          }}
+          variants={{ hidden: { opacity: 0, y: 40 }, visible: { opacity: 1, y: 0 } }}
           transition={{ delay: 0.8 }}
         >
-          <div className="rounded-xl overflow-hidden shadow-lg md:mr-16 max-w-[700px] w-full mr-">
+          <div className="rounded-xl overflow-hidden shadow-lg md:mr-16 max-w-[700px] w-full">
             <video
               ref={videoRef}
               src="./vid-sec/video.mp4"
@@ -86,13 +72,10 @@ const StepSection = () => {
           </div>
         </motion.div>
       </div>
-      <div className="md:hidden w-full flex items-center justify-center">
+      <div className="flex [@media(min-width:1051px)]:hidden w-full items-center justify-center">
         <motion.div
-          className="relative z-10 w-full max-w-sm sm:max-w-md"
-          variants={{
-            hidden: { opacity: 0, y: 40 },
-            visible: { opacity: 1, y: 0 },
-          }}
+          className="relative z-10 w-full max-w-sm sm:max-w-md px-2"
+          variants={{ hidden: { opacity: 0, y: 40 }, visible: { opacity: 1, y: 0 } }}
           transition={{ delay: 0.8 }}
         >
           <div className="rounded-xl overflow-hidden shadow-lg relative">
