@@ -3,7 +3,7 @@ import { FaPhoneAlt, FaMapMarkerAlt, FaTags } from 'react-icons/fa';
 
 const OurFocus = () => {
   return (
-          <div
+        <div
         role="region"
         aria-label="Our focus areas: training, internship, and workshop"
         className="max-w-7xl mx-4 md:mx-auto p-4 md:p-10 rounded-[30px] bg-cover bg-center shadow-md"

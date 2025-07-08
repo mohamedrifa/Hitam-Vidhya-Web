@@ -1,16 +1,16 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { FaInstagram, FaFacebook, FaLinkedin, FaYoutube } from "react-icons/fa";
 import { HiOutlineMail } from "react-icons/hi";
-import { Link } from "react-router-dom";
 
 function Footer() {
   const [email, setEmail] = useState("");
   const [placeholder, setPlaceholder] = useState("Enter your email to get the latest news...");
   const [isError, setIsError] = useState(false);
+  const navigate = useNavigate();
 
   const handleSubscribe = () => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
     if (emailRegex.test(email)) {
       setPlaceholder("Subscribed Successfully!");
       setIsError(false);
@@ -21,6 +21,37 @@ function Footer() {
       setEmail("");
     }
   };
+
+  const services = [
+    "Website Design & Development",
+    "Mobile Development",
+    "Digital Marketing",
+    "UI / UX Development",
+    "Software Development",
+  ];
+
+  const desktopLinks = [
+    { label: "Courses", path: "/course" },
+    { label: "About Us", path: "/About-us" },
+    { label: "Blog", path: "/Blog" },
+    { label: "FAQ", path: "/Enquiry" },
+  ];
+
+  const mobileLinks = [
+    { label: "Enquiry", path: "/All-Course" },
+    { label: "About Us", path: "/About-us" },
+    { label: "Blog", path: "/Blog" },
+    { label: "FAQ", path: "/All-Course" },
+  ];
+
+  const moreLinks = ["Privacy Policy", "Cookies Policy", "Terms of Use"];
+
+  const socialLinks = [
+    { icon: <FaInstagram />, url: "https://www.instagram.com/hitamgroups/" },
+    { icon: <FaFacebook />, url: "https://www.facebook.com/profile.php?id=61565781115342" },
+    { icon: <FaLinkedin />, url: "https://www.linkedin.com/company/hitamvidhya" },
+    { icon: <FaYoutube />, url: "https://www.youtube.com/@hitam_groups" },
+  ];
 
   return (
     <footer className="text-sm text-white bg-[#048004] relative">
@@ -61,35 +92,33 @@ function Footer() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-5 gap-2 px- pb-8 ml-[450px]">
+        <div className="max-w-[1440px] -mr-48 mx-auto grid md:grid-cols-5 gap-8 px-6 pb-8">
           <div>
             <h4 className="font-bold mb-4 text-[18px]">We Provide</h4>
             <ul className="space-y-2 text-[14px]">
-              <li>Website Design & Development</li>
-              <li>Mobile Development</li>
-              <li>Digital Marketing</li>
-              <li>UI / UX Development</li>
-              <li>Software Development</li>
+              {services.map((item, i) => <li key={i}>{item}</li>)}
             </ul>
           </div>
 
           <div>
             <h4 className="font-bold mb-4 text-[18px]">USEFULL LINKS</h4>
             <ul className="space-y-2 text-[14px]">
-              <li><Link to="/course" className="block w-full hover:text-yellow-500">Courses</Link></li>
-              <li><Link to="/about-us" className="block w-full hover:text-yellow-500">About Us</Link></li>
-              <li><Link to="/blog" className="block w-full hover:text-yellow-500">Blog</Link></li>
-              <li><Link to="/enquiry" className="block w-full hover:text-yellow-500">FAQ</Link></li>
-
+              {desktopLinks.map((link, i) => (
+                <li key={i} onClick={() => navigate(link.path)} className="block w-full hover:text-yellow-500 cursor-pointer">
+                  {link.label}
+                </li>
+              ))}
             </ul>
           </div>
 
           <div>
             <h4 className="font-bold mb-4 text-[18px]">More</h4>
             <ul className="space-y-2 text-[14px]">
-              <li><Link to="/terms-&-conditions" className="block w-full hover:text-yellow-500">Privacy Policy</Link></li>
-              <li><Link to="/terms-&-conditions" className="block w-full hover:text-yellow-500">Cookies Policy</Link></li>
-              <li><Link to="/terms-&-conditions" className="block w-full hover:text-yellow-500">Terms of Use</Link></li>
+              {moreLinks.map((item, i) => (
+                <li key={i} onClick={() => navigate("/Terms-&-Conditions")} className="block w-full hover:text-yellow-500 cursor-pointer">
+                  {item}
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -110,10 +139,12 @@ function Footer() {
               </a>
             </p>
             <div className="flex gap-4 text-[14px]">
-              <a href="https://www.instagram.com/hitamgroups/" target="_blank" rel="noopener noreferrer" className="bg-white text-green-700 p-2 rounded-full hover:scale-110 transition"><FaInstagram /></a>
-              <a href="https://www.facebook.com/profile.php?id=61565781115342" target="_blank" rel="noopener noreferrer" className="bg-white text-green-700 p-2 rounded-full hover:scale-110 transition"><FaFacebook /></a>
-              <a href="https://www.linkedin.com/company/hitamvidhya" target="_blank" rel="noopener noreferrer" className="bg-white text-green-700 p-2 rounded-full hover:scale-110 transition"><FaLinkedin /></a>
-              <a href="https://www.youtube.com/@hitam_groups" target="_blank" rel="noopener noreferrer" className="bg-white text-green-700 p-2 rounded-full hover:scale-110 transition"><FaYoutube /></a>
+              {socialLinks.map(({ icon, url }, i) => (
+                <a key={i} href={url} target="_blank" rel="noopener noreferrer"
+                  className="bg-white text-green-700 p-2 rounded-full hover:scale-110 transition">
+                  {icon}
+                </a>
+              ))}
             </div>
           </div>
         </div>
@@ -160,29 +191,39 @@ function Footer() {
           <div>
             <h4 className="font-bold mb-4 text-[16px]">We Provide</h4>
             <ul className="space-y-2 text-[14px]">
-              <li>Website Design & Development</li>
-              <li>Mobile Development</li>
-              <li>Digital Marketing</li>
-              <li>UI / UX Development</li>
-              <li>Software Development</li>
+              {services.map((item, i) => (
+                <li key={i}>{item}</li>
+              ))}
             </ul>
           </div>
 
           <div>
             <h4 className="font-bold mb-4 text-[16px]">USEFULL LINKS</h4>
             <ul className="space-y-2 text-[14px]">
-              <li><Link to="/terms-&-conditions" className="block w-full hover:text-yellow-500">Privacy Policy</Link></li>
-              <li><Link to="/terms-&-conditions" className="block w-full hover:text-yellow-500">Cookies Policy</Link></li>
-              <li><Link to="/terms-&-conditions" className="block w-full hover:text-yellow-500">Terms of Use</Link></li>
+              {mobileLinks.map((link, i) => (
+                <li
+                  key={i}
+                  onClick={() => navigate(link.path)}
+                  className="block w-full hover:text-yellow-300 cursor-pointer"
+                >
+                  {link.label}
+                </li>
+              ))}
             </ul>
           </div>
 
           <div>
             <h4 className="font-bold mb-4 text-[16px]">More</h4>
             <ul className="space-y-2 text-[14px]">
-              <li><a href="/Terms-&-Conditions" className="block w-full hover:text-yellow-300">Privacy Policy</a></li>
-              <li><a href="/Terms-&-Conditions" className="block w-full hover:text-yellow-300">Cookies Policy</a></li>
-              <li><a href="/Terms-&-Conditions" className="block w-full hover:text-yellow-300">Terms of Use</a></li>
+              {moreLinks.map((item, i) => (
+                <li
+                  key={i}
+                  onClick={() => navigate("/Terms-&-Conditions")}
+                  className="block w-full hover:text-yellow-300 cursor-pointer"
+                >
+                  {item}
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -190,7 +231,11 @@ function Footer() {
             <h4 className="font-bold mb-4 text-[16px]">CONTACTS</h4>
             <p className="mb-4 text-[14px]">
               Address (India): <br />
-              <a href="https://maps.app.goo.gl/EYmUk7a3ZhXx3tYT8" target="_blank" rel="noopener noreferrer">
+              <a
+                href="https://maps.app.goo.gl/EYmUk7a3ZhXx3tYT8"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 5, Ragaswamy Apartment, Bhavani Nagar, <br />
                 MGR Main Road, Ayyapakkam, Chennai, <br />
                 Tamil Nadu – 600077
@@ -207,10 +252,17 @@ function Footer() {
 
         <div className="flex justify-center gap-4 mt-6 mb-3">
           <div className="flex gap-4 text-[14px]">
-            <a href="https://www.instagram.com/hitamgroups/" target="_blank" rel="noopener noreferrer" className="bg-white text-green-700 p-2 rounded-full hover:scale-110 transition"><FaInstagram /></a>
-            <a href="https://www.facebook.com/profile.php?id=61565781115342" target="_blank" rel="noopener noreferrer" className="bg-white text-green-700 p-2 rounded-full hover:scale-110 transition"><FaFacebook /></a>
-            <a href="https://www.linkedin.com/company/hitamvidhya" target="_blank" rel="noopener noreferrer" className="bg-white text-green-700 p-2 rounded-full hover:scale-110 transition"><FaLinkedin /></a>
-            <a href="https://www.youtube.com/@hitam_groups" target="_blank" rel="noopener noreferrer" className="bg-white text-green-700 p-2 rounded-full hover:scale-110 transition"><FaYoutube /></a>
+            {socialLinks.map(({ icon, url }, i) => (
+              <a
+                key={i}
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-white text-green-700 p-2 rounded-full hover:scale-110 transition"
+              >
+                {icon}
+              </a>
+            ))}
           </div>
         </div>
       </div>
