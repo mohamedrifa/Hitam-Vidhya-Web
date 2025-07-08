@@ -1,0 +1,106 @@
+{
+    "IT": [{
+            "name": "Diploma in Digital Marketing",
+            "fees": "12000",
+            "type": "Diploma",
+            "duration": "12 Weeks"
+        },
+        {
+            "name": "Diploma in Full Stack Development",
+            "fees": "18000",
+            "type": "Diploma",
+            "duration": "12 Weeks"
+        },
+        {
+            "name": "Diploma in MS Office",
+            "fees": "8100",
+            "type": "Diploma",
+            "duration": "12 Weeks"
+        },
+        {
+            "name": "MySQL",
+            "fees": "3000",
+            "type": "Certification",
+            "duration": "12 Weeks"},
+        {
+            "name": "WordPress",
+            "fees": "4000",
+            "type": "Certification",
+            "duration": "12 Weeks"},
+        {
+            "name": "Flutter",
+            "fees": "4000",
+            "type": "Certification",
+            "duration": "12 Weeks"
+        },
+        {
+            "name": "Java Basic & Advanced",
+            "fees": "5000",
+            "type": "Certification",
+            "duration": "12 Weeks"},
+        {
+            "name": "Python",
+            "fees": "5000",
+            "type": "Certification",
+            "duration": "12 Weeks"},
+        {
+            "name": "Cloud Computing",
+            "fees": "5000",
+            "type": "Certification",
+            "duration": "12 Weeks"}
+    ],
+    "nonIT": [{
+            "name": "Diploma in QMS & PMP",
+            "fees": "12000",
+            "type": "Diploma",
+            "duration": "12 Weeks"},
+        {
+            "name": "Diploma in Videography & Photography",
+            "fees": "12000",
+            "type": "Diploma",
+            "duration": "12 Weeks"
+        },
+        {
+            "name": "Six Sigma",
+            "fees": "2000",
+            "type": "Certification",
+            "duration": "12 Weeks"
+        },
+        {
+            "name": "HR Management",
+            "fees": "2000",
+            "type": "Certification",
+            "duration": "12 Weeks"
+        },
+        {
+            "name": "Videography",
+            "fees": "2000",
+            "type": "Certification",
+            "duration": "12 Weeks"
+        },
+        {
+            "name": "Personal Branding / Modelling",
+            "fees": "3000",
+            "type": "Certification",
+            "duration": "12 Weeks"
+        },
+        {
+            "name": "Video & Photography Editing",
+            "fees": "2000",
+            "type": "Certification",
+            "duration": "12 Weeks"
+        },
+        {
+            "name": "Photography",
+            "fees": "2000",
+            "type": "Certification",
+            "duration": "12 Weeks"
+        },
+        {
+            "name": "Logo Design",
+            "fees": "2000",
+            "type": "Certification",
+            "duration": "12 Weeks"
+        }
+    ]
+}
