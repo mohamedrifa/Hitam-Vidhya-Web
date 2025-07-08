@@ -13,13 +13,6 @@ const StepSection = () => {
     }
   }, [isInView, controls]);
 
-  // const handlePlayVideo = () => {
-  //   if (videoRef.current) {
-  //     videoRef.current.play();
-  //     videoRef.current.muted = false;
-  //   }
-  // };
-
   return (
     <motion.section
       ref={sectionRef}
@@ -32,7 +25,6 @@ const StepSection = () => {
       animate={controls}
       transition={{ duration: 1, ease: "easeOut" }}
     >
-      {/* Top Text */}
       <motion.p
         className="text-green-600 text-lg font-semibold tracking-wider uppercase mb-2"
         variants={{
@@ -43,7 +35,6 @@ const StepSection = () => {
       >
         Take the First Step
       </motion.p>
-
       <motion.h2
         className="text-3xl md:text-4xl font-extrabold text-gray-900 mb-2"
         variants={{
@@ -55,7 +46,6 @@ const StepSection = () => {
         STEP INTO <br className="block md:hidden" />
         A BRIGHTER FUTURE
       </motion.h2>
-
       <motion.p
         className="max-w-2xl mx-auto text-sm text-gray-600 mb-12"
         variants={{
@@ -68,10 +58,7 @@ const StepSection = () => {
         specialized programs. From personal growth to career advancement and
         professional development, ignite your path to success today.
       </motion.p>
-
-      {/* ========== Desktop Layout ========== */}
-      <div className="hidden md:flex relative w-full h-[600px] items-center justify-center pb-28">
-        {/* Background Circle */}
+      <div className="hidden md:flex relative w-full h-[620px] items-center pr-24 justify-center pb-28">
         <motion.img
           src="./vid-sec/Circle.png"
           alt="Circle Background"
@@ -79,8 +66,6 @@ const StepSection = () => {
           animate={{ y: [0, -20, 0] }}
           transition={{ duration: 5, repeat: Infinity }}
         />
-
-        {/* Video */}
         <motion.div
           animate={{ y: [0, -20, 0] }}
           className="relative z-10 translate-x-2"
@@ -90,25 +75,20 @@ const StepSection = () => {
           }}
           transition={{ delay: 0.8 }}
         >
-          <div className="rounded-xl overflow-hidden shadow-lg md:mr-16">
+          <div className="rounded-xl overflow-hidden shadow-lg md:mr-16 max-w-[700px] w-full mr-">
             <video
               ref={videoRef}
               src="./vid-sec/video.mp4"
               controls
               playsInline
-              className="w-[30vw] max-w-auto h-autoaspect-[9/16] object-cover mx-auto"
+              className="w-full h-auto aspect-video object-cover"
             />
-
-
           </div>
         </motion.div>
-
       </div>
-
-      {/* ========== Mobile Layout (No Circle) ========== */}
       <div className="md:hidden w-full flex items-center justify-center">
         <motion.div
-          className="relative z-10"
+          className="relative z-10 w-full max-w-sm sm:max-w-md"
           variants={{
             hidden: { opacity: 0, y: 40 },
             visible: { opacity: 1, y: 0 },
@@ -121,8 +101,8 @@ const StepSection = () => {
               src="./vid-sec/video.mp4"
               controls
               playsInline
-              className="aspect-[9/16] w-64 sm:w-72 md:w-80 lg:w-96 rounded-xl overflow-hidden shadow-lg"
-            ></video>
+              className="w-full h-auto aspect-[9/16] object-cover"
+            />
           </div>
         </motion.div>
       </div>
