@@ -2,17 +2,14 @@ import { initializeApp } from "firebase/app";
 import { getDatabase } from "firebase/database";
 
 const firebaseConfig = {
-  apiKey: import.meta.env.VITE_FIRE_BASE_API,
-  authDomain: "hitam-vidhya.firebaseapp.com",
-  databaseURL: "https://hitam-vidhya-default-rtdb.firebaseio.com",
-  projectId: "hitam-vidhya",
-  storageBucket: "hitam-vidhya.firebasestorage.app",
-  messagingSenderId: "874555013886",
-  appId: "1:874555013886:web:3124aaff519b8bb24203af",
-  measurementId: "G-GS2ZFH78JQ"
+    apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+    authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+    databaseURL: import.meta.env.VITE_FIREBASE_DATABASE_URL,
+    projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+    storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+    messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+    appId: import.meta.env.VITE_FIREBASE_APP_ID,
 };
 
 const app = initializeApp(firebaseConfig);
-
-
 export const db = getDatabase(app);

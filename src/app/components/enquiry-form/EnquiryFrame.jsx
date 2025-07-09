@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { db } from "../../../../firebase";
 import { ref, set } from "firebase/database";
 import axios from "axios";
 import courseData from "../../utils/allCardsData.json"
