@@ -80,7 +80,7 @@ const FounderPage = () => {
             transition={{ duration: 0.6 }}
             className="flex w-full flex-col md:flex-row"
           >
-            <div className="flex-1 flex justify-center items-center p-5 md:pl-8">
+            <div className="flex-1 flex justify-center items-center p-4 md:pl-8">
               <img
                 src={founders[currentIndex].image}
                 alt={founders[currentIndex].name}
@@ -110,7 +110,7 @@ const FounderPage = () => {
 
         <button
           onClick={handleNext}
-          className="md:absolute md:bottom-5 md:right-8 mt-5 md:mt-0 mx-auto w-10 h-10 rounded-full flex items-center justify-center shadow-md hover:bg-green-700"
+          className="md:absolute md:bottom-5 md:right-8 mt-5 md:mt-0 mx-auto w-10 h-10 rounded-full flex items-center justify-center shadow-md hover:bg-green-700 mb-5"
           aria-label="Next"
         >
           <img src={arrowIcon} alt="Next" className="w-9 h-9" />

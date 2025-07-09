@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { db } from "../../../../firebase";
 import { ref, set } from "firebase/database";
 import axios from "axios";
-import courseData from "../../utils/allCardsData.json"
+import enquiryData from "../../utils/allCardsData.json";
 import { useParams } from "react-router-dom";
 
 const EnquiryFrame = () => {
@@ -23,10 +23,10 @@ const EnquiryFrame = () => {
   useEffect(() => {
     if (id) {
       const courseName = decodeURIComponent(id).toLowerCase();
-      const selectedIT = courseData.IT.find(
+      const selectedIT = enquiryData.IT.find(
         (item) => item.name.toLowerCase() === courseName
       );
-      const selectedNonIT = courseData.nonIT.find(
+      const selectedNonIT = enquiryData.nonIT.find(
         (item) => item.name.toLowerCase() === courseName
       );
       const selected = selectedIT || selectedNonIT;

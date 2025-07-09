@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import cardsData from "../../utils/nineCardsData.json"
+import cardsData from "../../utils/nineCardsData.json";
 import { useNavigate } from "react-router-dom";
 
 const coursesData = {
@@ -28,8 +28,6 @@ const coursesData = {
   ]
 };
 
-
-// Helper: Merge detailed course data with images by index
 const mergeCoursesWithImages = (detailedArr, imagesArr) =>
   detailedArr.map((course, i) => ({
     ...course,
@@ -184,7 +182,7 @@ const NineCourses = () => {
                     activeTab={activeTab}
                     isMobile
                     index={index}
-                    onClick={() => navigate(`/Course-Overview/${encodeURIComponent(course.name)}`)}
+                    onClick={() => navigate(`/course-overview/${encodeURIComponent(course.name)}`)}
                   />
                 ))}
             </div>
@@ -208,7 +206,7 @@ const NineCourses = () => {
                 key={index}
                 course={course}
                 activeTab={activeTab}
-                onClick={() => navigate(`/Course-Overview/${encodeURIComponent(course.name)}`)}
+                onClick={() => navigate(`/course-overview/${encodeURIComponent(course.name)}`)}
               />
             ))}
           </motion.div>

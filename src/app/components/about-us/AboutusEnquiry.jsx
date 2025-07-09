@@ -27,7 +27,7 @@ export default function AboutusEnquiry() {
         {/* Button */}
         <div className="mt-6 md:mt-0 md:ml-6 z-10">
           <Link
-            to="/enquiry"
+            to="/all-course"
             className="bg-green-600 hover:bg-green-700 text-white font-medium text-sm px-5 py-2.5 rounded-md inline-block"
           >
             Enquire Now

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useParams } from "react-router-dom";
-import cardsData from "../utils/allCardsData.json"
+import allData from "../../utils/allCardsData.json";
 
 const CourseOfferCard = () => {
   const { id } = useParams(); // 'id' is the course name from the URL
@@ -8,12 +8,10 @@ const CourseOfferCard = () => {
 
   // Search the course in both IT and NonIT categories
   const course =
-    cardsData.IT.find((item) => item.name === id) ||
-    cardsData.nonIT.find((item) => item.name === id);
+    allData.IT.find((item) => item.name === id) ||
+    allData.nonIT.find((item) => item.name === id);
 
-  if (!course) {
-    return <div className="text-red-600 font-semibold">Course not found!</div>;
-  }
+ 
 
   // Pricing calculation
   const basePrice = parseInt(course.fees, 10) || 0;
@@ -48,7 +46,7 @@ const CourseOfferCard = () => {
   ];
 
   const handleCopyLink = () => {
-    const courseLink = `${window.location.origin}/Course-Overview/${id}`;
+    const courseLink = `${window.location.origin}/course-overview/${id}`;
     navigator.clipboard
       .writeText(courseLink)
       .then(() => {
@@ -93,10 +91,14 @@ const CourseOfferCard = () => {
 
       {/* Enquire Button */}
       <div className="mt-4">
-        <button className="w-full bg-green-600 text-white py-2 rounded-md font-semibold hover:bg-green-700">
-          Enquire Now
-        </button>
+        <a href={`/enquiry/${encodeURIComponent(course.name)}`} className="w-full block">
+          <button className="w-full bg-green-600 text-white py-2 rounded-md font-semibold hover:bg-green-700">
+            Apply Now
+          </button>
+        </a>
       </div>
+
+
 
       {/* Dynamic Course Includes */}
       <div className="mt-6 text-sm">

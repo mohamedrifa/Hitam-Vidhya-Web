@@ -7,7 +7,6 @@ import Error404 from "./app/components/error-page/Error404";
 import PrivacyPolicy from "./app/privacy-policy/PrivacyPolicy";
 import CourseOverviewPage from "./app/overview/CourseOverviewPage";
 import AllCoursesPage from './app/all-courses/AllCoursesPage'
-
 import HomePage from "./app/HomePage";
 import Blogs from "./app/components/blog/Blogs";
 import DefaultLayout from "./app/layout/DefaultLayout"
@@ -22,7 +21,7 @@ function App() {
       <Routes>
         <Route element={<DefaultLayout />}>
           <Route path="/" element={<HomePage />} />
-          <Route path="/enquiry" element={<EnquiryPage />} />
+          <Route path="/enquiry/:id" element={<EnquiryPage />} />
           <Route path="/blog" element={<Blogs />} />
           <Route path="/blog-page/:id" element={<Blogpage />} />
           <Route path="/about-us" element={<Aboutuspage />} />

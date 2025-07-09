@@ -54,7 +54,7 @@ const HeroSection = () => {
             transition={{ duration: 1, ease: "easeOut", delay: 0.6 }}
           >
             <button
-              onClick={() => navigate("/enquiry")}
+              onClick={() => navigate("/all-course")}
               className="text-green-600 border border-green-600 px-6 py-3 rounded hover:bg-green-100 transition duration-300"
             >
               Enquiry
