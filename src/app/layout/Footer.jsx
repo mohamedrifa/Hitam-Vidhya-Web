@@ -31,17 +31,15 @@ function Footer() {
   ];
 
   const desktopLinks = [
-    { label: "Courses", path: "/course" },
-    { label: "About Us", path: "/About-us" },
-    { label: "Blog", path: "/Blog" },
-    { label: "FAQ", path: "/Enquiry" },
+    { label: "Courses", path: "/all-course" },
+    { label: "About Us", path: "/about-us" },
+    { label: "Blog", path: "/blog" },
   ];
 
   const mobileLinks = [
     { label: "Enquiry", path: "/All-Course" },
     { label: "About Us", path: "/About-us" },
     { label: "Blog", path: "/Blog" },
-    { label: "FAQ", path: "/All-Course" },
   ];
 
   const moreLinks = ["Privacy Policy", "Cookies Policy", "Terms of Use"];
