@@ -1,5 +1,4 @@
 import React from "react";
-import Layout from "./app/Layout";
 import { Routes, Route } from "react-router-dom";
 import Blogpage from "./app/blog-page/BlogPage";
 import Aboutuspage from "./app/about-us/Aboutus";
@@ -12,6 +11,7 @@ import AllCoursesPage from './app/all-courses/AllCoursesPage'
 
 import HomePage from "./app/HomePage";
 import Blogs from "./app/components/blog/Blogs";
+import DefaultLayout from "./layout/DefaultLayout";
 
 
 
@@ -20,7 +20,7 @@ function App() {
     <>
       <ScrollToTop />
       <Routes>
-        <Route element={<Layout />}>
+        <Route element={<DefaultLayout />}>
           <Route path="/" element={<HomePage />} />
           <Route path="/enquiry" element={<EnquiryPage />} />
           <Route path="/blog" element={<Blogs />} />

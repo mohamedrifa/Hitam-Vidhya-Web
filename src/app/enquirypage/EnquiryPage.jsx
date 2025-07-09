@@ -13,6 +13,5 @@ const EnquiryPage = () => {
         </>
     )
 }
-
 export default EnquiryPage;
 
