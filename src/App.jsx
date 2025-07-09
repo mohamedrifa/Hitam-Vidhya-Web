@@ -10,8 +10,8 @@ import AllCoursesPage from './app/all-courses/AllCoursesPage'
 
 import HomePage from "./app/HomePage";
 import Blogs from "./app/components/blog/Blogs";
-import DefaultLayout from "./layout/DefaultLayout";
-import ScrollToTop from "./app/components/shared/ScrollToTop";
+import DefaultLayout from "./app/layout/DefaultLayout"
+import ScrollToTop from "./app/shared/ScrollToTop";
 
 
 

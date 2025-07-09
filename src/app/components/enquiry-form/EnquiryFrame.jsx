@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { ref, set } from "firebase/database";
 import axios from "axios";
-import courseData from "../utils/allCardsData.json"
+import courseData from "../../utils/allCardsData.json"
 import { useParams } from "react-router-dom";
 
 const EnquiryFrame = () => {

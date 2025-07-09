@@ -1,5 +1,5 @@
 import React from "react";
-import blogsData from "../utils/blogsData.json"
+import blogsData from "../../utils/blogsData.json"
 import { useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 
