@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import carddata from './ninecourses.json'
+import cardsData from "../utils/nineCardsData.json"
 import { useNavigate } from "react-router-dom";
 
 const coursesData = {
@@ -102,8 +102,8 @@ const NineCourses = () => {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("it");
 
-  const detailedIt = carddata.IT || [];
-  const detailedNonIt = carddata.nonIT || [];
+  const detailedIt = cardsData.IT || [];
+  const detailedNonIt = cardsData.nonIT || [];
   const mergedIt = mergeCoursesWithImages(detailedIt, coursesData.it);
   const mergedNonIt = mergeCoursesWithImages(detailedNonIt, coursesData.nonIt);
 

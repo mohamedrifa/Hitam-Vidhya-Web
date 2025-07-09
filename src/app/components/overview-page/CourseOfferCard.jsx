@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useParams } from "react-router-dom";
-import courseData from "./courses-data.json";
+import cardsData from "../utils/allCardsData.json"
 
 const CourseOfferCard = () => {
   const { id } = useParams(); // 'id' is the course name from the URL
@@ -8,8 +8,8 @@ const CourseOfferCard = () => {
 
   // Search the course in both IT and NonIT categories
   const course =
-    courseData.IT.find((item) => item.name === id) ||
-    courseData.nonIT.find((item) => item.name === id);
+    cardsData.IT.find((item) => item.name === id) ||
+    cardsData.nonIT.find((item) => item.name === id);
 
   if (!course) {
     return <div className="text-red-600 font-semibold">Course not found!</div>;

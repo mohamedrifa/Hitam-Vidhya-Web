@@ -1,5 +1,5 @@
 import React from "react";
-import data from "./data.json";
+import blogsData from "../utils/blogsData.json"
 import { useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 
@@ -24,7 +24,7 @@ const childVariants = {
 
 function BlogPost() {
   const { id } = useParams();
-  const article = data.find((a) => a.id === id);
+  const article = blogsData.find((a) => a.id === id);
 
   return (
     <motion.div

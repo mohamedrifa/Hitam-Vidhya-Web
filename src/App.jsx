@@ -6,12 +6,12 @@ import EnquiryPage from "./app/enquirypage/EnquiryPage";
 import Error404 from "./app/components/error-page/Error404";
 import PrivacyPolicy from "./app/privacy-policy/PrivacyPolicy";
 import CourseOverviewPage from "./app/overview/CourseOverviewPage";
-import ScrollToTop from './app/components/ScrollToTop'
 import AllCoursesPage from './app/all-courses/AllCoursesPage'
 
 import HomePage from "./app/HomePage";
 import Blogs from "./app/components/blog/Blogs";
 import DefaultLayout from "./layout/DefaultLayout";
+import ScrollToTop from "./app/components/shared/ScrollToTop";
 
 
 
