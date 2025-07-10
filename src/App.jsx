@@ -11,6 +11,7 @@ import HomePage from "./app/HomePage";
 import Blogs from "./app/components/blog/Blogs";
 import DefaultLayout from "./app/layout/DefaultLayout"
 import ScrollToTop from "./app/shared/ScrollToTop";
+import Aboutuspage from "./app/about-us/Aboutuspage";
 
 
 

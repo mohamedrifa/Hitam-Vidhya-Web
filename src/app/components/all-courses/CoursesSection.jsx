@@ -90,7 +90,7 @@ const CourseCard = ({ course, activeTab, isMobile = false, index, onClick }) => 
     <motion.button
       onClick={onClick}
       {...motionProps}
-      className={`bg-white rounded-2xl border border-gray-200 text-left overflow-hidden ${
+      className={`bg-white rounded-2xl border border-gray-200 m-4 text-left overflow-hidden ${
         isMobile
           ? "flex-shrink-0 w-[75%] transition-all hover:shadow-sm"
           : "shadow-lg transform transition duration-300 hover:scale-105"
