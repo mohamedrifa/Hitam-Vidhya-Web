@@ -23,7 +23,7 @@ const EnquiryFrame = () => {
   const [countdown, setCountdown] = useState(5);
   const { id } = useParams();
   const navigate = useNavigate();
-
+    
   useEffect(() => {
     if (id) {
       const courseName = decodeURIComponent(id).toLowerCase();
@@ -61,7 +61,6 @@ const EnquiryFrame = () => {
       ...prev,
       [e.target.name]: e.target.value,
     }));
-
     if (e.target.name === "email") setEmailError("");
     if (e.target.name === "mobile") setMobileError("");
   };
@@ -81,7 +80,7 @@ const EnquiryFrame = () => {
   const validateMobile = () => {
     const mobile = formData.mobile.trim();
     if (mobile.length !== 10) {
-      setMobileError("Please Mobile number must be  10 digits.");
+      setMobileError("Please Mobile number must be 10 digits.");
       return false;
     }
     if (!/^[6-9]/.test(mobile)) {
@@ -92,29 +91,12 @@ const EnquiryFrame = () => {
     return true;
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    const isEmailValid = validateEmail();
-    const isMobileValid = validateMobile();
-
-    if (!isEmailValid || !isMobileValid) {
-      return;
-    }
-
-    setIsLoading(true);
-
-    try {
-      const formattedTime = Date.now();
-      const userRef = ref(db, "enquiries/" + formattedTime);
-      await set(userRef, formData);
-
-      const enquiryobj = {
-        siteName: "HITAM VIDHYA",
-        name: formData.name,
-        email: formData.email,
-        subjectToTeam: `New Course Enquiry – ${formData.course}`,
-        messageToTeam: `
+  const createEnquiryObject = () => ({
+    siteName: "HITAM VIDHYA",
+    name: formData.name,
+    email: formData.email,
+    subjectToTeam: `New Course Enquiry – ${formData.course}`,
+    messageToTeam: `
 📩 New enquiry received from the website:
 
 👤 Name: ${formData.name}
@@ -125,41 +107,72 @@ const EnquiryFrame = () => {
 🗓️ Preferred date of Join: ${formData.date}
 
 Please follow up as soon as possible.
-        `.trim(),
-        subjectToApplicant: `Thank you for your enquiry about ${formData.course}`,
-        messageToApplicant: `
-Hi ${formData.name},
+    `.trim(),
+    subjectToApplicant: `Thank you for your enquiry about ${formData.course}`,
+    messageToApplicant: `
+Hello ${formData.name},
 
 Thank you for reaching out to HITAM Vidhya!
 
-We've received your enquiry regarding the course **${formData.course}**. Our admissions team will contact you shortly with further details.
+We’ve received your enquiry regarding the course **${formData.course.toUpperCase()}**. Our admissions team will contact you shortly.
 
-Here's a summary of your submitted information:
+Summary:
 - 📞 Mobile: ${formData.mobile}
 - 🏷️ Category: ${formData.category}
 - 🎓 Course: ${formData.course}
-- 🗓️ Preferred date of Join: ${formData.date}
+- 🗓️ Our team will Contact you on : ${formData.date}
 
-If you have any urgent questions, feel free to reply to this email or call us directly at +91-9876543210.
+Feel free to reply to this email if needed.
 
 Warm regards,  
 HITAM Vidhya Admissions Team  
 📧 info@hitamvidhya.com
-        `.trim(),
-      };
+    `.trim(),
+  });
 
+  const saveToFirebase = async () => {
+    const now = new Date();
+    const timestamp = `${now.getFullYear()}${(now.getMonth() + 1)
+      .toString().padStart(2, '0')}${now.getDate()
+      .toString().padStart(2, '0')}${now.getHours()
+      .toString().padStart(2, '0')}${now.getMinutes()
+      .toString().padStart(2, '0')}${now.getSeconds()
+      .toString().padStart(2, '0')}`;
+
+    await set(ref(db, `enquiries/${timestamp}`), formData);
+  };
+
+  const sendEmail = async () => {
+    try {
       const response = await axios.post(
-        "https://email.hitamgroups.com/send-email",
-        enquiryobj
+        import.meta.env.VITE_NODEMAILER_API || "https://email.hitamgroups.com/send-email",
+        createEnquiryObject()
       );
       const result = response.data;
-
-      setIsLoading(false);
-      setShowSuccessOverlay(true);
-      setCountdown(5);
+      setStatus(result.success ? "" : "Submission failed please try again..");
     } catch (error) {
-      console.error("Error:", error);
-      setStatus("⚠️ An error occurred while sending email.");
+      console.error("Email Error:", error);
+      setStatus("⚠️ Error while Submission.");
+    }
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    const isEmailValid = validateEmail();
+    const isMobileValid = validateMobile();
+    if (!isEmailValid || !isMobileValid) return;
+
+    setIsLoading(true);
+    setStatus("");
+
+    try {
+      await saveToFirebase();
+      await sendEmail();
+    } catch (err) {
+      console.error("Submission Error:", err);
+      setStatus("⚠️ Something went wrong.");
+    } finally {
       setIsLoading(false);
       setShowSuccessOverlay(true);
       setCountdown(5);
@@ -176,7 +189,6 @@ HITAM Vidhya Admissions Team
         onSubmit={handleSubmit}
         className="relative w-full max-w-5xl p-8 text-center border md:border-black border-transparent bg-white bg-opacity-90 rounded-lg md:shadow-lg pr-6 pl-6 md:pr-44 md:pl-44 overflow-hidden"
       >
-        {/* Spinning Gradient Background */}
         <img
           src="/enquiry-animate/Gradients.png"
           alt="Decoration Top Left"
@@ -304,7 +316,6 @@ HITAM Vidhya Admissions Team
         </p>
       </form>
 
-      {/* Success Overlay */}
       {showSuccessOverlay && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
           <div className="bg-white rounded-lg p-8 max-w-md w-full mx-4 text-center">
