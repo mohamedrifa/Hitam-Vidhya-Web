@@ -1,5 +1,4 @@
 import React from "react";
-
 import { Routes, Route } from "react-router-dom";
 import Blogpage from "./app/blog-page/BlogPage";
 
@@ -7,13 +6,12 @@ import EnquiryPage from "./app/enquirypage/EnquiryPage";
 import Error404 from "./app/components/error-page/Error404";
 import PrivacyPolicy from "./app/privacy-policy/PrivacyPolicy";
 import CourseOverviewPage from "./app/overview/CourseOverviewPage";
-import ScrollToTop from './app/components/ScrollToTop'
 import AllCoursesPage from './app/all-courses/AllCoursesPage'
-
 import HomePage from "./app/HomePage";
 import Blogs from "./app/components/blog/Blogs";
-import Aboutuspage from "./app/about-us/Aboutuspage";
-import Layout from "./app/Layout" 
+import DefaultLayout from "./app/layout/DefaultLayout"
+import ScrollToTop from "./app/shared/ScrollToTop";
+
 
 
 function App() {
@@ -21,9 +19,9 @@ function App() {
     <>
       <ScrollToTop />
       <Routes>
-        <Route element={<Layout />}>
+        <Route element={<DefaultLayout />}>
           <Route path="/" element={<HomePage />} />
-          <Route path="/enquiry" element={<EnquiryPage />} />
+          <Route path="/enquiry/:id" element={<EnquiryPage />} />
           <Route path="/blog" element={<Blogs />} />
           <Route path="/blog-page/:id" element={<Blogpage />} />
           <Route path="/about-us" element={<Aboutuspage />} />

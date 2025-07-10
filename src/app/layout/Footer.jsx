@@ -1,17 +1,16 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { FaInstagram, FaFacebook, FaLinkedin, FaYoutube } from "react-icons/fa";
 import { HiOutlineMail } from "react-icons/hi";
-import { Link } from "react-router-dom";
-import Provider from "../util/Provider";
 
 function Footer() {
   const [email, setEmail] = useState("");
   const [placeholder, setPlaceholder] = useState("Enter your email to get the latest news...");
   const [isError, setIsError] = useState(false);
+  const navigate = useNavigate();
 
   const handleSubscribe = () => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
     if (emailRegex.test(email)) {
       setPlaceholder("Subscribed Successfully!");
       setIsError(false);
@@ -23,17 +22,149 @@ function Footer() {
     }
   };
 
+  const services = [
+    "Website Design & Development",
+    "Mobile Development",
+    "Digital Marketing",
+    "UI / UX Development",
+    "Software Development",
+  ];
+
+  const desktopLinks = [
+    { label: "Courses", path: "/all-course" },
+    { label: "About Us", path: "/about-us" },
+    { label: "Blog", path: "/blog" },
+  ];
+
+  const mobileLinks = [
+    { label: "Enquiry", path: "/All-Course" },
+    { label: "About Us", path: "/About-us" },
+    { label: "Blog", path: "/Blog" },
+  ];
+
+  const moreLinks = ["Privacy Policy", "Cookies Policy", "Terms of Use"];
+
+  const socialLinks = [
+    { icon: <FaInstagram />, url: "https://www.instagram.com/hitamgroups/" },
+    { icon: <FaFacebook />, url: "https://www.facebook.com/profile.php?id=61565781115342" },
+    { icon: <FaLinkedin />, url: "https://www.linkedin.com/company/hitamvidhya" },
+    { icon: <FaYoutube />, url: "https://www.youtube.com/@hitam_groups" },
+  ];
+
   return (
-    <footer className="text-sm text-white bg-[#048004]">
-      {/* Top Logo and Subscription */}
-      <div className="flex flex-col md:flex-row items-center justify-between gap-6 px-6 pt-8">
-        <div className="bg-white rounded-br-[87px] rounded-tl-sm px-6 py-3 w-full md:w-[450px] shadow-md text-center">
-          <img src="/Hitam Vidhya.png" alt="Hitam Vidhya Logo" className="w-48 m-auto mt-6 md:mt-12" />
+    <footer className="text-sm text-white bg-[#048004] relative">
+      {/* ======== Desktop Layout ======== */}
+      <div className="hidden md:block">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="bg-white rounded-br-[87px] h-[150px] rounded-tl-sm px-6 py-3 w-[450px] shadow-md">
+            <img src="/Hitam Vidhya.png" alt="Hitam Vidhya Logo" className="w-48 m-auto mt-12" />
+          </div>
+
+          <div className="flex items-center gap-2 mr-32">
+            <div className="relative">
+              <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500 text-lg">
+                <HiOutlineMail />
+              </span>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder={placeholder}
+                className={`pl-10 pr-4 h-[40px] rounded-full text-sm text-black bg-white w-80 ${
+                  isError ? "placeholder-red-500" : "placeholder-yellow-400"
+                }`}
+              />
+            </div>
+            <button
+              onClick={handleSubscribe}
+              className="h-[40px] rounded-full bg-white text-yellow-400 px-6 font-semibold hover:bg-yellow-100 transition"
+            >
+              Subscribe
+            </button>
+          </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto">
-          <div className="relative w-full sm:w-80">
-            <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500 text-lg">
+        <div className="px-24 pt-6 pb-4">
+          <p className="font-bold text-lg leading-snug">
+            Keep learning. Keep growing. <br /> Hitam got your back!
+          </p>
+        </div>
+
+        <div className="max-w-[1440px] -mr-48 mx-auto grid md:grid-cols-5 gap-8 px-6 pb-8">
+          <div>
+            <h4 className="font-bold mb-4 text-[18px]">We Provide</h4>
+            <ul className="space-y-2 text-[14px]">
+              {services.map((item, i) => <li key={i}>{item}</li>)}
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-bold mb-4 text-[18px]">USEFULL LINKS</h4>
+            <ul className="space-y-2 text-[14px]">
+              {desktopLinks.map((link, i) => (
+                <li key={i} onClick={() => navigate(link.path)} className="block w-full hover:text-yellow-500 cursor-pointer">
+                  {link.label}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-bold mb-4 text-[18px]">More</h4>
+            <ul className="space-y-2 text-[14px]">
+              {moreLinks.map((item, i) => (
+                <li key={i} onClick={() => navigate("/Terms-&-Conditions")} className="block w-full hover:text-yellow-500 cursor-pointer">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="md:col-span-2">
+            <h4 className="font-bold mb-4 text-[18px]">CONTACTS</h4>
+            <p className="mb-8 leading-tight text-[14px]">
+              Address (India): <br />
+              <a href="https://maps.app.goo.gl/EYmUk7a3ZhXx3tYT8" target="_blank" rel="noopener noreferrer">
+                5, Ragaswamy Apartment, Bhavani Nagar, <br />
+                MGR Main Road, Ayyapakkam, Chennai, <br />
+                Tamil Nadu – 600077
+              </a>
+            </p>
+            <p className="mb-4 text-[14px]">
+              Email: <br />
+              <a href="mailto:info@hitamvidhya.com" className=" text-white ">
+                info@hitamvidhya.com
+              </a>
+            </p>
+            <div className="flex gap-4 text-[14px]">
+              {socialLinks.map(({ icon, url }, i) => (
+                <a key={i} href={url} target="_blank" rel="noopener noreferrer"
+                  className="bg-white text-green-700 p-2 rounded-full hover:scale-110 transition">
+                  {icon}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* ======== Mobile Layout ======== */}
+      <div className="md:hidden w-full pt-0">
+        <div className="flex w-full p-0 m-0">
+          <div className="bg-white rounded-br-[80px] w-[50%] h-[110px] flex items-center justify-center">
+            <img src="/Hitam Vidhya.png" alt="Hitam Vidhya Logo" className="w-32 m-auto mt-10" />
+          </div>
+          <div className="flex-1 flex items-center justify-center px-2">
+            <p className="font-bold text-sm leading-snug text-right">
+              Keep learning. Keep growing. <br />
+              Hitam got your back!
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-6 flex flex-col sm:flex-row gap-2 items-center px-4">
+          <div className="relative w-full sm:w-[85%]">
+            <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500 text-[14px]">
               <HiOutlineMail />
             </span>
             <input
@@ -41,82 +172,103 @@ function Footer() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder={placeholder}
-              className={`pl-10 pr-4 h-[40px] rounded-full text-sm text-black bg-white w-full ${
-                isError ? "placeholder-red-500" : "placeholder-yellow-400"
+              className={`pl-8 h-[40px] rounded-full text-sm text-black bg-white w-[60%] text-[9px] ${
+                isError ? "placeholder-red-500" : "placeholder-green-600"
               }`}
             />
-          </div>
-          <button
-            onClick={handleSubscribe}
-            className="h-[40px] rounded-full bg-white text-yellow-400 px-6 font-semibold hover:bg-yellow-100 transition"
-          >
-            Subscribe
-          </button>
-        </div>
-      </div>
-
-      {/* Message Text */}
-      <div className="px-6 pt-6 pb-4 text-center md:text-left">
-        <p className="font-bold text-lg leading-snug">
-          Keep learning. Keep growing. <br className="hidden md:block" />
-          Hitam got your back!
-        </p>
-      </div>
-
-      {/* Footer Links Section */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-6 px-6 pb-8">
-        <Provider />
-
-        <div>
-          <h4 className="font-bold mb-4 text-[18px]">USEFUL LINKS</h4>
-          <ul className="space-y-2 text-[14px]">
-            <li><Link to="/course" className="block w-full hover:text-yellow-500">Courses</Link></li>
-            <li><Link to="/about-us" className="block w-full hover:text-yellow-500">About Us</Link></li>
-            <li><Link to="/blog" className="block w-full hover:text-yellow-500">Blog</Link></li>
-            <li><Link to="/enquiry" className="block w-full hover:text-yellow-500">FAQ</Link></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 className="font-bold mb-4 text-[18px]">More</h4>
-          <ul className="space-y-2 text-[14px]">
-            <li><Link to="/terms-&-conditions" className="block w-full hover:text-yellow-500">Privacy Policy</Link></li>
-            <li><Link to="/terms-&-conditions" className="block w-full hover:text-yellow-500">Cookies Policy</Link></li>
-            <li><Link to="/terms-&-conditions" className="block w-full hover:text-yellow-500">Terms of Use</Link></li>
-          </ul>
-        </div>
-
-        <div className="md:col-span-2">
-          <h4 className="font-bold mb-4 text-[18px]">CONTACTS</h4>
-          <p className="mb-4 leading-tight text-[14px]">
-            Address (India): <br />
-            <a href="https://maps.app.goo.gl/EYmUk7a3ZhXx3tYT8" target="_blank" rel="noopener noreferrer">
-              5, Ragaswamy Apartment, Bhavani Nagar, <br />
-              MGR Main Road, Ayyapakkam, Chennai, <br />
-              Tamil Nadu – 600077
-            </a>
-          </p>
-          <p className="mb-4 text-[14px]">
-            Email: <br />
-            <a href="mailto:info@hitamvidhya.com" className="text-white">
-              info@hitamvidhya.com
-            </a>
-          </p>
-          <div className="flex gap-4 text-[14px] mt-2">
-            <a href="https://www.instagram.com/hitamgroups/" target="_blank" rel="noopener noreferrer" className="bg-white text-green-700 p-2 rounded-full hover:scale-110 transition"><FaInstagram /></a>
-            <a href="https://www.facebook.com/profile.php?id=61565781115342" target="_blank" rel="noopener noreferrer" className="bg-white text-green-700 p-2 rounded-full hover:scale-110 transition"><FaFacebook /></a>
-            <a href="https://www.linkedin.com/company/hitamvidhya" target="_blank" rel="noopener noreferrer" className="bg-white text-green-700 p-2 rounded-full hover:scale-110 transition"><FaLinkedin /></a>
-            <a href="https://www.youtube.com/@hitam_groups" target="_blank" rel="noopener noreferrer" className="bg-white text-green-700 p-2 rounded-full hover:scale-110 transition"><FaYoutube /></a>
+            <button
+              onClick={handleSubscribe}
+              className="h-[40px] rounded-full bg-white text-yellow-400 px-6 font-semibold text-[10px] hover:bg-yellow-100 transition sm:w-auto ml-3"
+            >
+              Subscribe
+            </button>
           </div>
         </div>
+
+        <div className="grid grid-cols-2 gap-6 mt-8 px-4">
+          <div>
+            <h4 className="font-bold mb-4 text-[16px]">We Provide</h4>
+            <ul className="space-y-2 text-[14px]">
+              {services.map((item, i) => (
+                <li key={i}>{item}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-bold mb-4 text-[16px]">USEFULL LINKS</h4>
+            <ul className="space-y-2 text-[14px]">
+              {mobileLinks.map((link, i) => (
+                <li
+                  key={i}
+                  onClick={() => navigate(link.path)}
+                  className="block w-full hover:text-yellow-300 cursor-pointer"
+                >
+                  {link.label}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-bold mb-4 text-[16px]">More</h4>
+            <ul className="space-y-2 text-[14px]">
+              {moreLinks.map((item, i) => (
+                <li
+                  key={i}
+                  onClick={() => navigate("/Terms-&-Conditions")}
+                  className="block w-full hover:text-yellow-300 cursor-pointer"
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-bold mb-4 text-[16px]">CONTACTS</h4>
+            <p className="mb-4 text-[14px]">
+              Address (India): <br />
+              <a
+                href="https://maps.app.goo.gl/EYmUk7a3ZhXx3tYT8"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                5, Ragaswamy Apartment, Bhavani Nagar, <br />
+                MGR Main Road, Ayyapakkam, Chennai, <br />
+                Tamil Nadu – 600077
+              </a>
+            </p>
+            <p className="mb-4 text-[14px]">
+              Email: <br />
+              <a href="mailto:info@hitamvidhya.com" className="text-white underline">
+                info@hitamvidhya.com
+              </a>
+            </p>
+          </div>
+        </div>
+
+        <div className="flex justify-center gap-4 mt-6 mb-3">
+          <div className="flex gap-4 text-[14px]">
+            {socialLinks.map(({ icon, url }, i) => (
+              <a
+                key={i}
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-white text-green-700 p-2 rounded-full hover:scale-110 transition"
+              >
+                {icon}
+              </a>
+            ))}
+          </div>
+        </div>
       </div>
 
-      {/* Divider */}
       <div className="flex justify-center py-4">
-        <img src="/Line 5.png" alt="Divider" className="h-auto w-4/5 md:w-auto" />
+        <img src="/Line 5.png" alt="Divider" className="h-auto" />
       </div>
 
-      {/* Bottom Text */}
       <div className="text-center text-white text-sm pb-4">
         All Rights Reserved 2024 | HitamVidhya.
       </div>

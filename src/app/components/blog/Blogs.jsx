@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import articles from '../blog-page/data.json'
+import articles from "../../utils/blogsData.json"
 import { useNavigate } from "react-router-dom";
 
 

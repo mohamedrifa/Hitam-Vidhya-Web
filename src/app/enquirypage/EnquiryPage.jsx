@@ -1,18 +1,15 @@
 import React from "react";
-import EnquiryForm from "../components/enquiry-form/EnquiryForm";
+import EnquiryFrame from "../components/enquiry-form/EnquiryFrame";
 import FaqSection from "../components/enquiry-form/FaqSection";
-
-
 
 
 const EnquiryPage = () => {
     return(
         <>
-        <EnquiryForm/>
-        <FaqSection/>
+        <EnquiryFrame />
+        <FaqSection />
         </>
     )
 }
-
 export default EnquiryPage;
 

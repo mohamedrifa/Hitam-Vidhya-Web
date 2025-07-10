@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 const blogs = [
   {
@@ -47,6 +47,8 @@ function BlogSlider() {
     return () => clearInterval(interval);
   }, []);
 
+  const navigate = useNavigate();
+  
   const Card = ({ blog }) => (
     <div className=" flex-shrink-0 w-72 md:w-4xl overflow-hidden">
       <img
@@ -78,7 +80,6 @@ function BlogSlider() {
         what our happy clients have to say about their experiences with us.
       </p>
 
-      {/* ----------- mobile: horizontal scroll ----------- */}
       <div className="md:hidden overflow-x-auto scrollbar-hide">
         <div className="flex gap-6 flex-nowrap px-1">
           {blogs.map((blog) => (
@@ -93,12 +94,12 @@ function BlogSlider() {
       </div>
 
       <div className="flex justify-center mt-10">
-        <Link
-          href="/blog"
+        <button
+          onClick={() => navigate("/blog")}
           className="border border-green-600 text-green-600 px-6 py-2 rounded-md hover:bg-green-600 hover:text-white transition font-medium inline-block"
         >
           View Blogs
-        </Link>
+        </button>
 
       </div>
     </div>
