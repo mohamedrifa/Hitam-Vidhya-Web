@@ -1,6 +1,6 @@
 import React from "react";
 import TermsHeader from "../components/privacy-policy/TermsHeader";
-import TermsContent from "../components/privacy-policy/termscontent";
+import TermsContent from "../components/privacy-policy/TermsContent";
 
 
 
