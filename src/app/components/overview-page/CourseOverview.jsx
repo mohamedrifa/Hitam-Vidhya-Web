@@ -1,14 +1,39 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import CourseOfferCard from "./CourseOfferCard";
-import allData from "../../utils/allCardsData.json";
+import axios from "axios";
 
 const CourseOverview = () => {
   const { id } = useParams();
 
-  const course =
-    allData.IT.find((item) => item.name === id) ||
-    allData.nonIT.find((item) => item.name === id);
+  const [course,setCourse]=useState(null)
+  const[loading,setLoading]=useState(true)
+
+
+  async function fetchData(){
+  
+      try{
+        const API_URL=import.meta.env.VITE_API_URL
+      const response= await axios.get(`${API_URL}/courses/${id}`)
+      const value= await response.data;
+     
+      setLoading(false)
+
+      setCourse(value)
+      }catch(err){
+        console.error(err)
+      }finally{
+        setLoading(false)
+      }
+    }
+  
+    useEffect(()=>{
+      fetchData();
+    },[])
+  
+  if (loading){
+    return <h1>Loading ......</h1>
+  }
 
   if (!course) {
     return <div className="text-red-500 font-semibold">Course not found!</div>;
@@ -30,20 +55,8 @@ const CourseOverview = () => {
 
           <h2 className="text-lg sm:text-xl font-semibold mb-2">Description</h2>
           <p className="text-gray-700 text-sm sm:text-base leading-relaxed mb-4 text-justify">
-            {course.Description}
+            {course.description}
           </p>
-
-          <div className="border border-gray-200 rounded-lg p-4 bg-gray-50 mb-6">
-            <h3 className="text-base sm:text-lg font-semibold mb-3">What you will learn in this course</h3>
-            <pre className="whitespace-pre-wrap text-gray-700 text-sm sm:text-base text-justify">
-              {course.learn_in_this_course}
-            </pre>
-          </div>
-
-          <h3 className="text-base sm:text-lg font-semibold mb-2">Who this course is for:</h3>
-          <pre className="whitespace-pre-wrap text-gray-700 text-sm sm:text-base mb-4 text-justify">
-            {course.who_this_course_for}
-          </pre>
 
           <h3 className="text-base sm:text-lg font-semibold mb-2">Course requirements</h3>
           <ul className="list-disc pl-5 space-y-1 text-gray-700 text-sm sm:text-base mb-4">
@@ -58,7 +71,7 @@ const CourseOverview = () => {
         {/* Right Section */}
         <div className="w-full lg:w-[300px]">
           <div className="lg:sticky lg:top-16">
-            <CourseOfferCard />
+            <CourseOfferCard course={course} />
           </div>
         </div>
       </div>

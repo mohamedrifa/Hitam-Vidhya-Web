@@ -1,55 +1,53 @@
 import React, { useState, useEffect } from "react";
-import { db } from "../../../../firebase";
-import { ref, set } from "firebase/database";
 import axios from "axios";
-import enquiryData from "../../utils/allCardsData.json";
 import { useParams, useNavigate } from "react-router-dom";
 
 const EnquiryFrame = () => {
+  const { id } = useParams();
+  const navigate = useNavigate();
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     mobile: "",
-    category: "",
-    course: "",
+    courseId: "",
     date: "",
+    comments: "",
+    courseName:""
   });
 
+  const [course, setCourse] = useState(null);
   const [emailError, setEmailError] = useState("");
   const [mobileError, setMobileError] = useState("");
   const [status, setStatus] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [showSuccessOverlay, setShowSuccessOverlay] = useState(false);
   const [countdown, setCountdown] = useState(5);
-  const { id } = useParams();
-  const navigate = useNavigate();
-    
+
+  // ✅ Fetch course data once id is available
   useEffect(() => {
-    if (id) {
-      const courseName = decodeURIComponent(id).toLowerCase();
-      const selectedIT = enquiryData.IT.find(
-        (item) => item.name.toLowerCase() === courseName
-      );
-      const selectedNonIT = enquiryData.nonIT.find(
-        (item) => item.name.toLowerCase() === courseName
-      );
-      const selected = selectedIT || selectedNonIT;
-      if (selected) {
-        setFormData((prev) => ({
-          ...prev,
-          course: selected.title || selected.name || courseName,
-          category: selectedIT ? "IT" : "Non-IT",
-        }));
+    if (!id) return;
+
+    const fetchData = async () => {
+      try {
+        console.log("Fetching course for id:", id);
+        const API_URL = import.meta.env.VITE_API_URL;
+        const response = await axios.get(`${API_URL}/courses/${id}`);
+        setCourse(response.data);
+        console.log("Course fetched:", response.data);
+      } catch (err) {
+        console.error("Error fetching course:", err);
       }
-    }
+    };
+
+    fetchData();
   }, [id]);
 
+  // ✅ Countdown for redirect after submission
   useEffect(() => {
     let timer;
     if (showSuccessOverlay && countdown > 0) {
-      timer = setTimeout(() => {
-        setCountdown(countdown - 1);
-      }, 1000);
+      timer = setTimeout(() => setCountdown(countdown - 1), 1000);
     } else if (showSuccessOverlay && countdown === 0) {
       navigate('/');
     }
@@ -70,24 +68,18 @@ const EnquiryFrame = () => {
       formData.email &&
       !/^[\w.+-]+@gmail\.com$/.test(formData.email.trim())
     ) {
-      setEmailError("Please Enter valid Email");
+      setEmailError("Please enter a valid Gmail address.");
       return false;
     }
-    setEmailError("");
     return true;
   };
 
   const validateMobile = () => {
     const mobile = formData.mobile.trim();
-    if (mobile.length !== 10) {
-      setMobileError("Please Mobile number must be 10 digits.");
+    if (mobile.length !== 10 || !/^[6-9]/.test(mobile)) {
+      setMobileError("Please enter a valid 10-digit Indian mobile number.");
       return false;
     }
-    if (!/^[6-9]/.test(mobile)) {
-      setMobileError("Enter valid Mobile Number");
-      return false;
-    }
-    setMobileError("");
     return true;
   };
 
@@ -95,34 +87,30 @@ const EnquiryFrame = () => {
     siteName: "HITAM VIDHYA",
     name: formData.name,
     email: formData.email,
-    subjectToTeam: `New Course Enquiry – ${formData.course}`,
+    subjectToTeam: `New Course Enquiry – ${course?.name}`,
     messageToTeam: `
 📩 New enquiry received from the website:
 
 👤 Name: ${formData.name}
 📧 Email: ${formData.email}
 📞 Mobile: ${formData.mobile}
-🏷️ Category: ${formData.category}
-🎓 Course Interested: ${formData.course}
+🏷️ Category: ${course?.category}
+🎓 Course Interested: ${course?.name}
 🗓️ Preferred date of Join: ${formData.date}
-
-Please follow up as soon as possible.
     `.trim(),
-    subjectToApplicant: `Thank you for your enquiry about ${formData.course}`,
+    subjectToApplicant: `Thank you for your enquiry about ${course?.name}`,
     messageToApplicant: `
 Hello ${formData.name},
 
 Thank you for reaching out to HITAM Vidhya!
 
-We’ve received your enquiry regarding the course **${formData.course.toUpperCase()}**. Our admissions team will contact you shortly.
+We’ve received your enquiry regarding the course **${course?.name?.toUpperCase()}**. Our admissions team will contact you shortly.
 
 Summary:
 - 📞 Mobile: ${formData.mobile}
-- 🏷️ Category: ${formData.category}
-- 🎓 Course: ${formData.course}
-- 🗓️ Our team will Contact you on : ${formData.date}
-
-Feel free to reply to this email if needed.
+- 🏷️ Category: ${course?.category}
+- 🎓 Course: ${course?.name}
+- 🗓️ Preferred Date: ${formData.date}
 
 Warm regards,  
 HITAM Vidhya Admissions Team  
@@ -130,16 +118,9 @@ HITAM Vidhya Admissions Team
     `.trim(),
   });
 
-  const saveToFirebase = async () => {
-    const now = new Date();
-    const timestamp = `${now.getFullYear()}${(now.getMonth() + 1)
-      .toString().padStart(2, '0')}${now.getDate()
-      .toString().padStart(2, '0')}${now.getHours()
-      .toString().padStart(2, '0')}${now.getMinutes()
-      .toString().padStart(2, '0')}${now.getSeconds()
-      .toString().padStart(2, '0')}`;
-
-    await set(ref(db, `enquiries/${timestamp}`), formData);
+  const saveToBD = async (data) => {
+    const API_URL = import.meta.env.VITE_API_URL;
+    await axios.post(`${API_URL}/enquiries`, data);
   };
 
   const sendEmail = async () => {
@@ -148,41 +129,44 @@ HITAM Vidhya Admissions Team
         import.meta.env.VITE_NODEMAILER_API || "https://email.hitamgroups.com/send-email",
         createEnquiryObject()
       );
-      const result = response.data;
-      setStatus(result.success ? "" : "Submission failed please try again..");
+      setStatus(response.data.success ? "" : "Submission failed. Please try again.");
     } catch (error) {
       console.error("Email Error:", error);
-      setStatus("⚠️ Error while Submission.");
+      setStatus("⚠️ Error while submitting the form.");
     }
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
-    const isEmailValid = validateEmail();
-    const isMobileValid = validateMobile();
-    if (!isEmailValid || !isMobileValid) return;
+    if (!validateEmail() || !validateMobile()) return;
 
     setIsLoading(true);
     setStatus("");
 
     try {
-      await saveToFirebase();
+      await saveToBD({ ...formData, courseId: id ,courseName:course?.name});
       await sendEmail();
+      setShowSuccessOverlay(true);
+      setCountdown(5);
     } catch (err) {
       console.error("Submission Error:", err);
       setStatus("⚠️ Something went wrong.");
     } finally {
       setIsLoading(false);
-      setShowSuccessOverlay(true);
-      setCountdown(5);
     }
   };
 
-  const handleHomeClick = () => {
-    navigate('/');
-  };
+  const handleHomeClick = () => navigate('/');
 
+ 
+
+  if (!course) {
+    return (
+      <div className="min-h-screen flex items-center justify-center text-xl font-semibold">
+        ⏳ Loading course details...
+      </div>
+    );
+  }
   return (
     <div className="flex items-center justify-center bg-gradient-to-b min-h-screen py-20">
       <form
@@ -262,9 +246,7 @@ HITAM Vidhya Admissions Team
           <input
             name="category"
             type="text"
-            value={formData.category}
-            onChange={handleChange}
-            placeholder="Enter category (e.g., IT or Non-IT)"
+            value={course?.category}
             required
             readOnly
             className="w-full px-4 py-2 font-semibold rounded-full bg-yellow-100 text-green-700 focus:outline-none placeholder:text-green-700"
@@ -274,9 +256,8 @@ HITAM Vidhya Admissions Team
           <input
             name="course"
             type="text"
-            value={formData.course}
-            onChange={handleChange}
-            placeholder="Course name"
+            value={course?.name}
+       
             required
             readOnly
             className="w-full px-4 py-2 font-semibold rounded-full bg-yellow-100 text-green-700 focus:outline-none placeholder:text-green-700"
@@ -289,6 +270,17 @@ HITAM Vidhya Admissions Team
             value={formData.date}
             onChange={handleChange}
             min={new Date().toISOString().split("T")[0]}
+            required
+            className="w-full px-4 py-2 rounded-full bg-yellow-100 text-green-700 focus:outline-none placeholder:text-green-700"
+          />
+
+          <label className="block text-sm">Anything Else to Say</label>
+          <input
+            name="comments"
+            type="text"
+            value={formData.comments}
+            onChange={handleChange}
+            placeholder="Anything Else to Say"
             required
             className="w-full px-4 py-2 rounded-full bg-yellow-100 text-green-700 focus:outline-none placeholder:text-green-700"
           />

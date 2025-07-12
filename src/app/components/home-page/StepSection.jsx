@@ -62,13 +62,15 @@ const StepSection = () => {
           transition={{ delay: 0.8 }}
         >
           <div className="rounded-xl overflow-hidden shadow-lg md:mr-16 max-w-[700px] w-full">
-            <video
-              ref={videoRef}
-              src="./vid-sec/video.mp4"
-              controls
-              playsInline
-              className="w-full h-auto aspect-video object-cover"
-            />
+            <div style={{ 
+  position: 'relative', 
+  paddingBottom: '177.78%', 
+  height: 0, 
+  overflow: 'hidden', 
+  maxWidth: '100%' 
+}}>
+  
+</div>
           </div>
         </motion.div>
       </div>

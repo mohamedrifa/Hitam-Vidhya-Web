@@ -1,28 +1,27 @@
 import React, { useState } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import allData from "../../utils/allCardsData.json";
 
-const CourseOfferCard = () => {
-  const { id } = useParams(); // 'id' is the course name from the URL
+const CourseOfferCard = (props) => {
+ 
   const [copySuccess, setCopySuccess] = useState(false);
 
-  // Search the course in both IT and NonIT categories
-  const course =
-    allData.IT.find((item) => item.name === id) ||
-    allData.nonIT.find((item) => item.name === id);
+  const {course}=props
 
+  
+  const {discount,course_level,days_left,_id}=course
  
 
   // Pricing calculation
   const basePrice = parseInt(course.fees, 10) || 0;
-  const original = basePrice + Math.round(basePrice * 0.3);
+  const original = basePrice + Math.round(basePrice * (discount/100));
   const offer = basePrice;
 
   const courseDetails = [
     {
       icon: "/price-folder/price-img-1.png",
       label: "Course Level",
-      value: course.course_level || "N/A",
+      value: course_level || "N/A",
     },
     {
       icon: "/price-folder/price-img-2.png",
@@ -46,7 +45,7 @@ const CourseOfferCard = () => {
   ];
 
   const handleCopyLink = () => {
-    const courseLink = `${window.location.origin}/course-overview/${id}`;
+    const courseLink = `${window.location.origin}/course-overview/${_id}`;
     navigator.clipboard
       .writeText(courseLink)
       .then(() => {
@@ -66,13 +65,13 @@ const CourseOfferCard = () => {
             <span className="text-gray-400 line-through text-base">₹{original}</span>
           </div>
           <div className="bg-indigo-100 text-green-700 text-sm font-semibold px-2 py-1 rounded">
-            30% OFF
+            {discount}% OFF
           </div>
         </div>
 
         <div className="flex items-center text-red-600 text-sm mt-2">
           <span className="mr-2 text-lg">⏰</span>
-          <span>{course.days_left || "Limited time offer!"}</span>
+          <span>{days_left || "Limited time offer!"}</span>
         </div>
       </div>
 
@@ -91,11 +90,11 @@ const CourseOfferCard = () => {
 
       {/* Enquire Button */}
       <div className="mt-4">
-        <a href={`/enquiry/${encodeURIComponent(course.name)}`} className="w-full block">
+        <Link to={`/enquiry/${_id}`} className="w-full block">
           <button className="w-full bg-green-600 text-white py-2 rounded-md font-semibold hover:bg-green-700">
             Apply Now
           </button>
-        </a>
+        </Link>
       </div>
 
 
