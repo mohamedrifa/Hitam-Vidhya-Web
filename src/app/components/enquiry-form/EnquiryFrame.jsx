@@ -83,78 +83,40 @@ const EnquiryFrame = () => {
     return true;
   };
 
-  const createEnquiryObject = () => ({
-    siteName: "HITAM VIDHYA",
-    name: formData.name,
-    email: formData.email,
-    subjectToTeam: `New Course Enquiry – ${course?.name}`,
-    messageToTeam: `
-📩 New enquiry received from the website:
 
-👤 Name: ${formData.name}
-📧 Email: ${formData.email}
-📞 Mobile: ${formData.mobile}
-🏷️ Category: ${course?.category}
-🎓 Course Interested: ${course?.name}
-🗓️ Preferred date of Join: ${formData.date}
-    `.trim(),
-    subjectToApplicant: `Thank you for your enquiry about ${course?.name}`,
-    messageToApplicant: `
-Hello ${formData.name},
 
-Thank you for reaching out to HITAM Vidhya!
+  const saveToDB = async (data) => {
+  const API_URL = import.meta.env.VITE_API_URL;
+  await axios.post(`${API_URL}/enquiries`, data);
+};
 
-We’ve received your enquiry regarding the course **${course?.name?.toUpperCase()}**. Our admissions team will contact you shortly.
-
-Summary:
-- 📞 Mobile: ${formData.mobile}
-- 🏷️ Category: ${course?.category}
-- 🎓 Course: ${course?.name}
-- 🗓️ Preferred Date: ${formData.date}
-
-Warm regards,  
-HITAM Vidhya Admissions Team  
-📧 info@hitamvidhya.com
-    `.trim(),
-  });
-
-  const saveToBD = async (data) => {
-    const API_URL = import.meta.env.VITE_API_URL;
-    await axios.post(`${API_URL}/enquiries`, data);
-  };
-
-  const sendEmail = async () => {
-    try {
-      const response = await axios.post(
-        import.meta.env.VITE_NODEMAILER_API || "https://email.hitamgroups.com/send-email",
-        createEnquiryObject()
-      );
-      setStatus(response.data.success ? "" : "Submission failed. Please try again.");
-    } catch (error) {
-      console.error("Email Error:", error);
-      setStatus("⚠️ Error while submitting the form.");
-    }
-  };
+  
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (!validateEmail() || !validateMobile()) return;
+  e.preventDefault();
+  if (!validateEmail() || !validateMobile()) return;
 
-    setIsLoading(true);
-    setStatus("");
+  setIsLoading(true);
+  setStatus("");
 
-    try {
-      await saveToBD({ ...formData, courseId: id ,courseName:course?.name});
-      await sendEmail();
-      setShowSuccessOverlay(true);
-      setCountdown(5);
-    } catch (err) {
-      console.error("Submission Error:", err);
-      setStatus("⚠️ Something went wrong.");
-    } finally {
-      setIsLoading(false);
-    }
-  };
+  try {
+    const enquiryPayload = {
+      ...formData,
+      courseId: id,
+      courseName: course?.name,
+      courseCategory: course?.category,
+      siteName: "HITAM VIDHYA",
+    };
+    await saveToDB(enquiryPayload);
+    setShowSuccessOverlay(true);
+    setCountdown(5);
+  } catch (err) {
+    console.error("Submission Error:", err);
+    setStatus("⚠️ Something went wrong.");
+  } finally {
+    setIsLoading(false);
+  }
+};
 
   const handleHomeClick = () => navigate('/');
 
