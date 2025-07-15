@@ -15,7 +15,7 @@ const Navbar = () => {
   const isActive = (path) => location.pathname === path;
 
   return (
-    <nav className="border-b border-gray-200 bg-white shadow-xl">
+    <nav className="border-b border-gray-200 bg-white shadow-xl fixed w-full z-30">
       <div className="max-w-screen-xl mx-auto px-6 py-4 flex justify-between items-center">
         {/* Logo */}
         <Link to="/">
