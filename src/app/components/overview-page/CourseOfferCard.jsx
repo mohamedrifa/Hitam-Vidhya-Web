@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import allData from "../../utils/allCardsData.json";
+
 
 const CourseOfferCard = (props) => {
  
