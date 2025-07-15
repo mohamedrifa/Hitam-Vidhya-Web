@@ -6,8 +6,8 @@ const HeroSection = () => {
   const navigate = useNavigate();
 
   return (
-    <section className="py-16 md:py-24 border-2">
-      <div className="mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-10">
+    <section className="py-16 md:py-16">
+      <div className="max-w-screen-2xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-10">
         <motion.div
           className="text-center md:text-left w-full md:max-w-[550px] flex flex-col"
           initial={{ x: -100, opacity: 0 }}
@@ -62,7 +62,7 @@ const HeroSection = () => {
           </motion.div>
         </motion.div>
         <motion.div
-          className="hidden md:block"
+          className="hidden md:block bg-transparent "
           initial={{ x: 100, opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
           transition={{ duration: 1, ease: "easeOut", delay: 0.3 }}
@@ -70,7 +70,7 @@ const HeroSection = () => {
           <img
             src="/Frame-1.png"
             alt="Hero"
-            className="rounded-tl-[60px] w-full max-w-[500px] mx-auto shadow-lg"
+            className="rounded-tl-[120px] w-full max-w-[500px] mx-auto shadow-lg bg-transparent"
           />
         </motion.div>
       </div>

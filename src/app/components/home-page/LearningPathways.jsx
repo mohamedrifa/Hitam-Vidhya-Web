@@ -38,7 +38,7 @@ const pathways = [
 
 const LearningPathways = () => {
   return (
-    <section className=" py-16 px-4 flex flex-col items-center">
+    <section className=" py-16 px-8 flex flex-col items-center">
       {/* Header */}
       <div className="text-center max-w-4xl mb-12">
         <p className="text-green-600 text-[14px] font-semibold mb-2">

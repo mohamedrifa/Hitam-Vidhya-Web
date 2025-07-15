@@ -11,7 +11,7 @@ import NineCourses from './components/home-page/NineCourses';
 
 const HomePage = () => {
   return (
-    <div >
+    <>
     <HeroSection />
     <StepSection />
     <NineCourses />
@@ -19,9 +19,7 @@ const HomePage = () => {
     <OurFocus/>
     <Testimonials />
     <BlogSlider/>
-
-  
-    </div>
+    </>
   )
 }
 
