@@ -1,147 +1,80 @@
-import React, { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import cardsData from "../../utils/allCardsData.json"
 import { useNavigate } from "react-router-dom";
-
-const coursesData = {
-  it: [
-    { image: "/All_courses/IT_Courses/full-stack.jpg" },
-    { image: "/All_courses/IT_Courses/ms-office.jpg" },
-    { image: "/All_courses/IT_Courses/data-science.jpg" },
-    { image: "/All_courses/IT_Courses/java-fullstack.jpg" },
-    { image: "/All_courses/IT_Certification/IOT.jpg" },
-    { image: "/All_courses/IT_Courses/cloud-computing.jpg" },
-    { image: "/All_courses/IT_Courses/cyber-security.jpg" },
-    { image: "/All_courses/IT_Courses/data-analytics.jpg" },
-    { image: "/All_courses/IT_Courses/data-science.jpg" },
-    { image: "/All_courses/IT_Certification/SEO & SMO.jpg" },
-    { image: "/All_courses/Non_IT_Certification_Courses/PPC- Advertising.jpg" },
-    { image: "/All_courses/Non_IT_Certification_Courses/Marketing Strategy.jpg" },
-    { image: "/All_courses/IT_Certification/MS Excel.jpg" },
-    { image: "/All_courses/IT_Certification/HTML.jpg" },
-    { image: "/All_courses/IT_Certification/DHTML & CSS.jpg" },
-    { image: "/All_courses/IT_Certification/javascript.jpg" },
-    { image: "/All_courses/IT_Certification/my-sql.jpg" },
-    { image: "/All_courses/IT_Certification/ui-ux.jpg" },
-    { image: "/All_courses/IT_Certification/PHP.jpg" },
-    { image: "/All_courses/IT_Certification/wordpress.jpg" },
-    { image: "/All_courses/IT_Certification/flutter.jpg" },
-    { image: "/All_courses/IT_Certification/MS Excel.jpg" },
-    { image: "/All_courses/IT_Certification/MS Word.jpg" },
-    { image: "/All_courses/IT_Certification/MS PowerPoint.jpg" },
-    { image: "/All_courses/IT_Certification/MS Outlook.jpg" },
-    { image: "/All_courses/IT_Certification/Java Program.jpg" },
-    { image: "/All_courses/IT_Certification/Python.jpg" },
-    { image: "/All_courses/IT_Certification/ui-ux.jpg" },
-    { image: "/All_courses/IT_Certification/IOT.jpg" },
-    { image: "/All_courses/IT_Courses/cloud-computing.jpg" },
-    { image: "/All_courses/IT_Courses/cyber-security.jpg" },
-    { image: "/All_courses/IT_Courses/data-analytics.jpg" },
-    { image: "/All_courses/IT_Courses/data-science.jpg" }
-  ],
-
-  nonIt: [
-    { image: "/All_courses/Non_IT_Certification_Courses/Marketing Strategy.jpg" },
-    { image: "/All_courses/Non_IT_Courses/QMS & PMP.jpg" },
-    { image: "/All_courses/Non_IT_Courses/Videography & Photography.jpg" },
-    { image: "/All_courses/Non_IT_Certification_Courses/Six Sigma.jpg" },
-    { image: "/All_courses/Non_IT_Certification_Courses/HR Management.jpg" },
-    { image: "/All_courses/Non_IT_Certification_Courses/ISO.jpg" },
-    { image: "/All_courses/Non_IT_Certification_Courses/PMP.jpg" },
-    { image: "/All_courses/Non_IT_Certification_Courses/Videography.jpg" },
-    { image: "/All_courses/Non_IT_Certification_Courses/Personal Branding Modelling.jpg" },
-    { image: "/All_courses/Non_IT_Certification_Courses/Video & Photo.jpg" },
-    { image: "/All_courses/Non_IT_Certification_Courses/Photography.jpg" },
-    { image: "/All_courses/Non_IT_Certification_Courses/Logo Design.jpg" },
-    { image: "/All_courses/Non_IT_Certification_Courses/Marketing Strategy.jpg" },
-    { image: "/All_courses/Non_IT_Certification_Courses/PPC- Advertising.jpg" },
-    { image: "/All_courses/Non_IT_Certification_Courses/content-writing.jpg" }
-  ],
-};
-
-
-const mergeCoursesWithImages = (detailedArr, imagesArr) =>
-  detailedArr.map((course, i) => ({
-    ...course,
-    image: imagesArr[i]?.image || "/default.jpg",
-  }));
-
-const getRandom = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+import CourseCard from "../CourseCard";
+import axios from "axios";
 
 const chunkArray = (arr, size = 3) =>
-  Array.from({ length: Math.ceil(arr.length / size) }, (_, i) => arr.slice(i * size, i * size + size));
-
-const CourseCard = ({ course, activeTab, isMobile = false, index, onClick }) => {
-  const basePrice = parseInt(course.fees, 10) || 0; // fallback 0
-  const original = basePrice + Math.round(basePrice * 0.3);
-  const offer = basePrice;
-
-  const motionProps = isMobile
-    ? {
-        initial: { opacity: 0, x: 50 },
-        animate: { opacity: 1, x: 0 },
-        transition: { duration: 0.5, delay: index * 0.1 },
-        whileHover: { scale: 1.02, y: -2 },
-        whileTap: { scale: 0.98 },
-      }
-    : {};
-
-  return (
-    <motion.button
-      onClick={onClick}
-      {...motionProps}
-      className={`bg-white rounded-2xl border border-gray-200 m-4 text-left overflow-hidden ${
-        isMobile
-          ? "flex-shrink-0 w-[75%] transition-all hover:shadow-sm"
-          : "shadow-lg transform transition duration-300 hover:scale-105"
-      }`}
-      style={isMobile ? { scrollSnapAlign: "start" } : {}}
-    >
-      <div className={`${isMobile ? "h-48" : "h-52"} overflow-hidden`}>
-        <img
-          src={course.image}
-          alt={course.name}
-          className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
-        />
-      </div>
-
-      <div className="p-5 md:p-6">
-        <p className="text-sm text-gray-500 mb-1">by HITAM Vidhya</p>
-        <h3 className="font-semibold text-lg mb-2">{course.name}</h3>
-        <p className="text-xs text-gray-700 mb-2">
-          {course.type} | {activeTab === "it" ? "IT Course" : "Non-IT Course"}
-        </p>
-        <div className="flex justify-between text-sm text-gray-600 mb-2">
-          <span>⏳ {course.duration}</span>
-          <span>🎓 {getRandom(50, 500)} Students</span>
-        </div>
-        <hr className="my-3 border-gray-200" />
-        <div className="flex justify-between items-center">
-          <div>
-            <span className="line-through text-red-400 text-sm mr-2">₹{original}</span>
-            <span className="font-bold text-green-600">₹{offer}</span>
-          </div>
-          <span className="text-green-600 hover:underline text-sm">View Details</span>
-        </div>
-      </div>
-    </motion.button>
+  Array.from({ length: Math.ceil(arr.length / size) }, (_, i) => 
+    arr.slice(i * size, i * size + size)
   );
-};
 
 const CoursesSection = () => {
+  const [courseList, setCourseList] = useState([]);
+  const [activeTab, setActiveTab] = useState("IT");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const [pagination, setPagination] = useState({
+    page: 1,
+    limit: 9,
+    hasMore: true
+  });
+  
   const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState("it");
 
-  const detailedIt = cardsData.IT || [];
-  const detailedNonIt = cardsData.nonIT || [];
-  const mergedIt = mergeCoursesWithImages(detailedIt, coursesData.it);
-  const mergedNonIt = mergeCoursesWithImages(detailedNonIt, coursesData.nonIt);
+  const filteredCourses = courseList.filter(item => 
+    activeTab === "IT" ? item.category === "IT" : item.category === "NON IT"
+  );
+  const courseRows = chunkArray(filteredCourses, 3);
 
-  const courses = activeTab === "it" ? mergedIt : mergedNonIt;
-  const courseRows = chunkArray(courses, 3);
+  const fetchCourses = async (page = 1, limit = 9) => {
+    setLoading(true);
+    setError(null);
+    
+    try {
+      const API_URL = import.meta.env.VITE_API_URL;
+      const response = await axios.get(`${API_URL}/courses`, {
+        params: {
+          page,
+          limit,
+          category: activeTab
+        }
+      });
+
+      const { data, pagination: resPagination } = response.data;
+      
+      setCourseList(prev => page === 1 ? data : [...prev, ...data]);
+      setPagination({
+        page: resPagination.page,
+        limit: resPagination.limit,
+        hasMore: resPagination.hasNextPage
+      });
+    } catch (err) {
+      console.error("Error fetching courses:", err);
+      setError("Failed to load courses. Please try again later.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleLoadMore = () => {
+    fetchCourses(pagination.page + 1, pagination.limit);
+  };
+
+  const handleTabChange = (tab) => {
+    if (tab !== activeTab) {
+      setActiveTab(tab);
+      setCourseList([]);
+      setPagination(prev => ({ ...prev, page: 1, hasMore: true }));
+    }
+  };
+
+  useEffect(() => {
+    fetchCourses();
+  }, [activeTab]);
 
   return (
-    <section className="max-w-7xl mx-auto pl-2 py-10">
+    <section className="max-w-7xl mx-auto px-4 py-10">
       {/* Header */}
       <div className="text-center mb-10">
         <h1 className="text-3xl md:text-4xl font-bold mb-2">
@@ -154,36 +87,56 @@ const CoursesSection = () => {
 
       {/* Tabs */}
       <div className="flex justify-center gap-6 mb-6 md:hidden">
-        {["it", "nonIt"].map((tab) => (
+        {["IT", "NON IT"].map((tab) => (
           <button
             key={tab}
-            onClick={() => setActiveTab(tab)}
+            onClick={() => handleTabChange(tab)}
             className={`flex items-center gap-2 text-sm font-semibold px-4 py-2 rounded ${
               activeTab === tab
                 ? "text-green-800 bg-gradient-to-b from-green-100 to-green-300 shadow-sm"
                 : "text-gray-600"
             }`}
           >
-            ⌘ {tab === "it" ? "IT Courses" : "Non IT Courses"}
+            ⌘ {tab === "IT" ? "IT Courses" : "Non IT Courses"}
           </button>
         ))}
       </div>
 
       <div className="hidden md:flex justify-center gap-12 mb-6">
-        {["it", "nonIt"].map((tab) => (
+        {["IT", "NON IT"].map((tab) => (
           <button
             key={tab}
-            onClick={() => setActiveTab(tab)}
+            onClick={() => handleTabChange(tab)}
             className={`text-sm md:text-base font-semibold px-10 transition-colors duration-300 ${
               activeTab === tab ? "text-gray-900" : "text-gray-400 hover:text-gray-800"
             }`}
           >
-            {tab === "it" ? "💻 IT Courses" : "📚 Non - IT Courses"}
+            {tab === "IT" ? "💻 IT Courses" : "📚 Non - IT Courses"}
           </button>
         ))}
       </div>
 
-      <div className="border-t border-gray-400 w-3/4 mb-14 ml-36 hidden md:block"></div>
+      <div className="border-t border-gray-400 w-3/4 mb-14 mx-auto hidden md:block"></div>
+
+      {/* Loading State */}
+      {loading && pagination.page === 1 && (
+        <div className="text-center py-10">
+          <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-green-600"></div>
+        </div>
+      )}
+
+      {/* Error State */}
+      {error && (
+        <div className="text-center py-10 text-red-500">
+          {error}
+          <button 
+            onClick={() => fetchCourses()} 
+            className="ml-4 text-green-600 hover:underline"
+          >
+            Retry
+          </button>
+        </div>
+      )}
 
       {/* MOBILE */}
       <div className="md:hidden space-y-10">
@@ -204,16 +157,16 @@ const CoursesSection = () => {
                 scrollSnapType: "x mandatory",
               }}
             >
-              {courses
+              {filteredCourses
                 .filter((_, i) => i % 3 === rowIndex)
                 .map((course, index) => (
                   <CourseCard
-                    key={index}
+                    key={course._id}
                     course={course}
                     activeTab={activeTab}
                     isMobile
                     index={index}
-                    onClick={() => navigate(`/course-overview/${encodeURIComponent(course.name)}`)}
+                    onClick={() => navigate(`/course-overview/${course._id}`)}
                   />
                 ))}
             </div>
@@ -232,17 +185,32 @@ const CoursesSection = () => {
             transition={{ duration: 0.6, ease: "easeOut" }}
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
           >
-            {row.map((course, index) => (
+            {row.map((course) => (
               <CourseCard
-                key={index}
+                key={course._id}
                 course={course}
                 activeTab={activeTab}
-                onClick={() => navigate(`/course-overview/${encodeURIComponent(course.name)}`)}
+                onClick={() => navigate(`/course-overview/${course._id}`)}
               />
             ))}
           </motion.div>
         ))}
       </div>
+
+      {/* Load More Button */}
+      {pagination.hasMore && (
+        <div className="flex justify-center mt-8">
+          <button
+            onClick={handleLoadMore}
+            disabled={loading}
+            className={`bg-green-600 text-white px-6 py-2 rounded hover:bg-green-700 transition ${
+              loading ? "opacity-50 cursor-not-allowed" : ""
+            }`}
+          >
+            {loading ? "Loading..." : `More ${activeTab} Courses`}
+          </button>
+        </div>
+      )}
     </section>
   );
 };

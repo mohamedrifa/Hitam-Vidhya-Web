@@ -9,7 +9,7 @@ const DefaultLayout = () => {
   return (
     <>
       <Navbar/>
-      <Outlet />
+      <Outlet  />
       <DesktopFooter />
       <Footer />
     </>

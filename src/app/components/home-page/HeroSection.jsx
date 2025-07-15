@@ -6,8 +6,8 @@ const HeroSection = () => {
   const navigate = useNavigate();
 
   return (
-    <section className="py-16 md:py-24">
-      <div className="max-w-screen-xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-10">
+    <section className="py-16 md:py-24 border-2">
+      <div className="mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-10">
         <motion.div
           className="text-center md:text-left w-full md:max-w-[550px] flex flex-col"
           initial={{ x: -100, opacity: 0 }}

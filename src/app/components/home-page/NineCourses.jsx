@@ -4,58 +4,41 @@ import { useNavigate } from "react-router-dom";
 import CourseCard from "../CourseCard";
 import axios from "axios";
 
-
-
-
-
-
 const chunkArray = (arr, size = 3) =>
-  Array.from({ length: Math.ceil(arr.length / size) }, (_, i) => arr.slice(i * size, i * size + size));
-
-
+  Array.from({ length: Math.ceil(arr.length / size) }, (_, i) =>
+    arr.slice(i * size, i * size + size)
+  );
 
 const NineCourses = () => {
+  const [courseListIT, setCourseListIT] = useState([]);
+  const [courseListNON, setCourseListNON] = useState([]);
+  const [activeTab, setActiveTab] = useState("IT");
+  const navigate = useNavigate();
 
-  const [courseList,setCourseList]=useState([]);
+  const API_URL = import.meta.env.VITE_API_URL;
 
-
-
-  async function fetchData(){
-
-    try{
-      const API_URL=import.meta.env.VITE_API_URL
-    const response= await axios.get(`${API_URL}/courses`)
-    const value= await response.data;
-    setCourseList(value.data)
-    }catch(err){
-      console.error(err)
+  async function fetchData() {
+    try {
+      const [itRes, nonItRes] = await Promise.all([
+        axios.get(`${API_URL}/courses`, { params: { limit: 9, category: "IT" } }),
+        axios.get(`${API_URL}/courses`, { params: { limit: 9, category: "NON IT" } }),
+      ]);
+      setCourseListIT(itRes.data.data);
+      setCourseListNON(nonItRes.data.data);
+    } catch (err) {
+      console.error(err);
     }
   }
 
-  useEffect(()=>{
+  useEffect(() => {
     fetchData();
-  },[])
+  }, []);
 
-
-
-
-  const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState("IT");
-
-  const detailedIt = courseList.filter((item)=>{
-    return item.category==="IT"
-  })
-  const detailedNonIt = courseList.filter((item)=>{
-    return item.category==="NON IT"
-  })
- 
-
-  const courses = activeTab === "IT" ? detailedIt : detailedNonIt;
+  const courses = activeTab === "IT" ? courseListIT : courseListNON;
   const courseRows = chunkArray(courses, 3);
 
   return (
     <section className="max-w-7xl mx-auto pl-2 py-10">
-      
       {/* Header */}
       <div className="text-center mb-10">
         <h1 className="text-3xl md:text-4xl font-bold mb-2">
@@ -68,7 +51,7 @@ const NineCourses = () => {
 
       {/* Tabs */}
       <div className="flex justify-center gap-6 mb-6 md:hidden">
-        {["it", "nonIt"].map((tab) => (
+        {["IT", "NON IT"].map((tab) => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
@@ -96,7 +79,7 @@ const NineCourses = () => {
           </button>
         ))}
       </div>
-        
+
       <div className="border-t border-gray-400 w-3/4 mb-14 ml-36 hidden md:block"></div>
 
       {/* MOBILE */}
@@ -156,21 +139,18 @@ const NineCourses = () => {
             ))}
           </motion.div>
         ))}
-        
       </div>
+
       {/* Action Button */}
-        <div className="mt-10 text-center">
-          <button
+      <div className="mt-10 text-center">
+        <button
           onClick={() => navigate("/all-course")}
           className="px-6 py-2 border border-green-600 text-green-600 rounded hover:bg-green-50 transition text-sm font-semibold inline-block"
         >
           View Courses
         </button>
-
-        </div>
+      </div>
     </section>
-
-    
   );
 };
 
