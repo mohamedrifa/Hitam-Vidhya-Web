@@ -12,6 +12,7 @@ const EnquiryFrame = () => {
     mobile: "",
     courseId: "",
     date: "",
+    time:"",
     comments: "",
     courseName:""
   });
@@ -230,6 +231,17 @@ const EnquiryFrame = () => {
             name="date"
             type="date"
             value={formData.date}
+            onChange={handleChange}
+            min={new Date().toISOString().split("T")[0]}
+            required
+            className="w-full px-4 py-2 rounded-full bg-yellow-100 text-green-700 focus:outline-none placeholder:text-green-700"
+          />
+
+          <label className="block text-sm">When can we contact you?</label>
+          <input
+            name="time"
+            type="time"
+            value={formData.time}
             onChange={handleChange}
             min={new Date().toISOString().split("T")[0]}
             required

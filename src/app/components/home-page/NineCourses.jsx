@@ -37,6 +37,10 @@ const NineCourses = () => {
   const courses = activeTab === "IT" ? courseListIT : courseListNON;
   const courseRows = chunkArray(courses, 3);
 
+
+  console.log(courseListIT);
+
+
   return (
     <section className="max-w-7xl mx-auto pl-2 py-10">
       {/* Header */}
