@@ -23,7 +23,7 @@ const NineCourses = () => {
   async function fetchData(){
 
     try{
-      const API_URL=import.meta.env.VITE_API_URL
+    const API_URL=import.meta.env.VITE_API_URL
     const response= await axios.get(`${API_URL}/courses`)
     const value= await response.data;
     setCourseList(value.data)
@@ -43,10 +43,10 @@ const NineCourses = () => {
   const [activeTab, setActiveTab] = useState("IT");
 
   const detailedIt = courseList.filter((item)=>{
-    return item.category==="IT"
+    return item.category==="IT".slice(0,9);
   })
   const detailedNonIt = courseList.filter((item)=>{
-    return item.category==="NON IT"
+    return item.category==="NON IT".slice(0,9);
   })
  
 

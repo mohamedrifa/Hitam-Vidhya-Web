@@ -1,80 +1,21 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import cardsData from "../../utils/allCardsData.json"
 import { useNavigate } from "react-router-dom";
-
-const coursesData = {
-  it: [
-    { image: "/All_courses/IT_Courses/full-stack.jpg" },
-    { image: "/All_courses/IT_Courses/ms-office.jpg" },
-    { image: "/All_courses/IT_Courses/data-science.jpg" },
-    { image: "/All_courses/IT_Courses/java-fullstack.jpg" },
-    { image: "/All_courses/IT_Certification/IOT.jpg" },
-    { image: "/All_courses/IT_Courses/cloud-computing.jpg" },
-    { image: "/All_courses/IT_Courses/cyber-security.jpg" },
-    { image: "/All_courses/IT_Courses/data-analytics.jpg" },
-    { image: "/All_courses/IT_Courses/data-science.jpg" },
-    { image: "/All_courses/IT_Certification/SEO & SMO.jpg" },
-    { image: "/All_courses/Non_IT_Certification_Courses/PPC- Advertising.jpg" },
-    { image: "/All_courses/Non_IT_Certification_Courses/Marketing Strategy.jpg" },
-    { image: "/All_courses/IT_Certification/MS Excel.jpg" },
-    { image: "/All_courses/IT_Certification/HTML.jpg" },
-    { image: "/All_courses/IT_Certification/DHTML & CSS.jpg" },
-    { image: "/All_courses/IT_Certification/javascript.jpg" },
-    { image: "/All_courses/IT_Certification/my-sql.jpg" },
-    { image: "/All_courses/IT_Certification/ui-ux.jpg" },
-    { image: "/All_courses/IT_Certification/PHP.jpg" },
-    { image: "/All_courses/IT_Certification/wordpress.jpg" },
-    { image: "/All_courses/IT_Certification/flutter.jpg" },
-    { image: "/All_courses/IT_Certification/MS Excel.jpg" },
-    { image: "/All_courses/IT_Certification/MS Word.jpg" },
-    { image: "/All_courses/IT_Certification/MS PowerPoint.jpg" },
-    { image: "/All_courses/IT_Certification/MS Outlook.jpg" },
-    { image: "/All_courses/IT_Certification/Java Program.jpg" },
-    { image: "/All_courses/IT_Certification/Python.jpg" },
-    { image: "/All_courses/IT_Certification/ui-ux.jpg" },
-    { image: "/All_courses/IT_Certification/IOT.jpg" },
-    { image: "/All_courses/IT_Courses/cloud-computing.jpg" },
-    { image: "/All_courses/IT_Courses/cyber-security.jpg" },
-    { image: "/All_courses/IT_Courses/data-analytics.jpg" },
-    { image: "/All_courses/IT_Courses/data-science.jpg" }
-  ],
-
-  nonIt: [
-    { image: "/All_courses/Non_IT_Certification_Courses/Marketing Strategy.jpg" },
-    { image: "/All_courses/Non_IT_Courses/QMS & PMP.jpg" },
-    { image: "/All_courses/Non_IT_Courses/Videography & Photography.jpg" },
-    { image: "/All_courses/Non_IT_Certification_Courses/Six Sigma.jpg" },
-    { image: "/All_courses/Non_IT_Certification_Courses/HR Management.jpg" },
-    { image: "/All_courses/Non_IT_Certification_Courses/ISO.jpg" },
-    { image: "/All_courses/Non_IT_Certification_Courses/PMP.jpg" },
-    { image: "/All_courses/Non_IT_Certification_Courses/Videography.jpg" },
-    { image: "/All_courses/Non_IT_Certification_Courses/Personal Branding Modelling.jpg" },
-    { image: "/All_courses/Non_IT_Certification_Courses/Video & Photo.jpg" },
-    { image: "/All_courses/Non_IT_Certification_Courses/Photography.jpg" },
-    { image: "/All_courses/Non_IT_Certification_Courses/Logo Design.jpg" },
-    { image: "/All_courses/Non_IT_Certification_Courses/Marketing Strategy.jpg" },
-    { image: "/All_courses/Non_IT_Certification_Courses/PPC- Advertising.jpg" },
-    { image: "/All_courses/Non_IT_Certification_Courses/content-writing.jpg" }
-  ],
-};
-
-
-const mergeCoursesWithImages = (detailedArr, imagesArr) =>
-  detailedArr.map((course, i) => ({
-    ...course,
-    image: imagesArr[i]?.image || "/default.jpg",
-  }));
+import axios from "axios";
 
 const getRandom = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
 
 const chunkArray = (arr, size = 3) =>
-  Array.from({ length: Math.ceil(arr.length / size) }, (_, i) => arr.slice(i * size, i * size + size));
+  Array.from({ length: Math.ceil(arr.length / size) }, (_, i) =>
+    arr.slice(i * size, i * size + size)
+  );
 
 const CourseCard = ({ course, activeTab, isMobile = false, index, onClick }) => {
-  const basePrice = parseInt(course.fees, 10) || 0; // fallback 0
-  const original = basePrice + Math.round(basePrice * 0.3);
+  const basePrice = parseInt(course.fees, 10) || 0;
+  const discount = course.discount || 0;
   const offer = basePrice;
+  const original = basePrice + Math.round(basePrice * discount / 100);
+
 
   const motionProps = isMobile
     ? {
@@ -99,7 +40,7 @@ const CourseCard = ({ course, activeTab, isMobile = false, index, onClick }) => 
     >
       <div className={`${isMobile ? "h-48" : "h-52"} overflow-hidden`}>
         <img
-          src={course.image}
+          src={course.template_image || "/default.jpg"}
           alt={course.name}
           className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
         />
@@ -109,7 +50,7 @@ const CourseCard = ({ course, activeTab, isMobile = false, index, onClick }) => 
         <p className="text-sm text-gray-500 mb-1">by HITAM Vidhya</p>
         <h3 className="font-semibold text-lg mb-2">{course.name}</h3>
         <p className="text-xs text-gray-700 mb-2">
-          {course.type} | {activeTab === "it" ? "IT Course" : "Non-IT Course"}
+          {course.type} | {activeTab === "IT" ? "IT Course" : "Non-IT Course"}
         </p>
         <div className="flex justify-between text-sm text-gray-600 mb-2">
           <span>⏳ {course.duration}</span>
@@ -130,15 +71,29 @@ const CourseCard = ({ course, activeTab, isMobile = false, index, onClick }) => 
 
 const CoursesSection = () => {
   const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState("it");
+  const [activeTab, setActiveTab] = useState("IT");
+  const [allCourses, setAllCourses] = useState([]);
 
-  const detailedIt = cardsData.IT || [];
-  const detailedNonIt = cardsData.nonIT || [];
-  const mergedIt = mergeCoursesWithImages(detailedIt, coursesData.it);
-  const mergedNonIt = mergeCoursesWithImages(detailedNonIt, coursesData.nonIt);
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const API_URL = import.meta.env.VITE_API_URL;
+        const response = await axios.get(`${API_URL}/courses`);
+        const data = response.data?.data || [];
+        setAllCourses(data);
+      } catch (err) {
+        console.error("Error fetching course data:", err);
+      }
+    };
 
-  const courses = activeTab === "it" ? mergedIt : mergedNonIt;
-  const courseRows = chunkArray(courses, 3);
+    fetchData();
+  }, []);
+
+  const filteredCourses = allCourses.filter(
+    (course) => course.category.toUpperCase() === activeTab.toUpperCase()
+  );
+
+  const courseRows = chunkArray(filteredCourses, 3);
 
   return (
     <section className="max-w-7xl mx-auto pl-2 py-10">
@@ -154,7 +109,7 @@ const CoursesSection = () => {
 
       {/* Tabs */}
       <div className="flex justify-center gap-6 mb-6 md:hidden">
-        {["it", "nonIt"].map((tab) => (
+        {["IT", "NON IT"].map((tab) => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
@@ -164,13 +119,13 @@ const CoursesSection = () => {
                 : "text-gray-600"
             }`}
           >
-            ⌘ {tab === "it" ? "IT Courses" : "Non IT Courses"}
+            ⌘ {tab === "IT" ? "IT Courses" : "NON IT Courses"}
           </button>
         ))}
       </div>
 
       <div className="hidden md:flex justify-center gap-12 mb-6">
-        {["it", "nonIt"].map((tab) => (
+        {["IT", "NON IT"].map((tab) => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
@@ -178,7 +133,7 @@ const CoursesSection = () => {
               activeTab === tab ? "text-gray-900" : "text-gray-400 hover:text-gray-800"
             }`}
           >
-            {tab === "it" ? "💻 IT Courses" : "📚 Non - IT Courses"}
+            {tab === "IT" ? "💻 IT Courses" : "📚 Non IT Courses"}
           </button>
         ))}
       </div>
@@ -204,7 +159,7 @@ const CoursesSection = () => {
                 scrollSnapType: "x mandatory",
               }}
             >
-              {courses
+              {filteredCourses
                 .filter((_, i) => i % 3 === rowIndex)
                 .map((course, index) => (
                   <CourseCard
@@ -213,7 +168,9 @@ const CoursesSection = () => {
                     activeTab={activeTab}
                     isMobile
                     index={index}
-                    onClick={() => navigate(`/course-overview/${encodeURIComponent(course.name)}`)}
+                    onClick={() =>
+                      navigate(`/course-overview/${encodeURIComponent(course._id)}`)
+                    }
                   />
                 ))}
             </div>
@@ -237,7 +194,9 @@ const CoursesSection = () => {
                 key={index}
                 course={course}
                 activeTab={activeTab}
-                onClick={() => navigate(`/course-overview/${encodeURIComponent(course.name)}`)}
+                onClick={() =>
+                  navigate(`/course-overview/${encodeURIComponent(course._id)}`)
+                }
               />
             ))}
           </motion.div>
