@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { useParams, useNavigate } from "react-router-dom";
+import Loader from "../loader/Loader";
 
 const EnquiryFrame = () => {
   const { id } = useParams();
@@ -124,11 +125,7 @@ const EnquiryFrame = () => {
  
 
   if (!course) {
-    return (
-      <div className="min-h-screen flex items-center justify-center text-xl font-semibold">
-        ⏳ Loading course details...
-      </div>
-    );
+    return <Loader/>;
   }
   return (
     <div className="flex items-center justify-center bg-gradient-to-b min-h-screen py-20">
