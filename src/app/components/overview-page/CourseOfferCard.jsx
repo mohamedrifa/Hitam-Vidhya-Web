@@ -70,7 +70,7 @@ const CourseOfferCard = (props) => {
 
         <div className="flex items-center text-red-600 text-sm mt-2">
           <span className="mr-2 text-lg">⏰</span>
-          <span>{days_left || "Limited time offer!"}</span>
+          <span>{days_left} days left at this price!</span>
         </div>
       </div>
 
