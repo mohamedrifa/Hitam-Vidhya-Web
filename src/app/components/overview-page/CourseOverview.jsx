@@ -3,6 +3,7 @@ import { useParams } from "react-router-dom";
 import CourseOfferCard from "./CourseOfferCard";
 import CourseOverviewSkeleton from "../loader/CourseOverviewSkeleton";
 import axios from "axios";
+import ReactMarkdown from 'react-markdown';
 
 const CourseOverview = () => {
   const { id } = useParams();
@@ -50,9 +51,20 @@ const CourseOverview = () => {
           </div>
 
           <h2 className="text-lg sm:text-xl font-semibold mb-2">Description</h2>
-          <p className="text-gray-700 text-sm sm:text-base leading-relaxed mb-4 text-justify">
+          <ReactMarkdown 
+            components={{
+              p: ({ node, ...props }) => <p className="text-gray-700 leading-relaxed mb-4 text-justify" {...props} />,
+              strong: ({ node, ...props }) => <strong className="font-semibold text-black" {...props} />,
+              h1: ({ node, ...props }) => <h1 className="text-xl font-bold mb-3" {...props} />,
+              ul: ({ node, ...props }) => <ul className="list-disc ml-6 mb-4" {...props} />,
+              li: ({ node, ...props }) => <li className="mb-1" {...props} />,
+              blockquote: ({ node, ...props }) => (
+                <blockquote className="border-l-4 pl-4 italic text-slate-500 my-4" {...props} />
+              ),
+            }}
+          >
             {course.description}
-          </p>
+          </ReactMarkdown>
 
           <h3 className="text-base sm:text-lg font-semibold mb-2">Course requirements</h3>
           <ul className="list-disc pl-5 space-y-1 text-gray-700 text-sm sm:text-base mb-4">
