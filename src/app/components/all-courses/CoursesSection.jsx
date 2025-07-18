@@ -9,6 +9,9 @@ const chunkArray = (arr, size = 3) =>
     arr.slice(i * size, i * size + size)
   );
 
+const getRandom = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+
+
 const CoursesSection = () => {
   const [courseList, setCourseList] = useState([]);
   const [activeTab, setActiveTab] = useState("IT");
@@ -164,6 +167,7 @@ const CoursesSection = () => {
                     key={course._id}
                     course={course}
                     activeTab={activeTab}
+                    studentCount={getRandom(50,500)}
                     isMobile
                     index={index}
                     onClick={() => navigate(`/course-overview/${course._id}`)}

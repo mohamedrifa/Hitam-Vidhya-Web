@@ -1,8 +1,10 @@
 import { motion } from "framer-motion";
 
-const getRandom = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
 
-const CourseCard = ({ course, activeTab, isMobile = false, index, onClick }) => {
+
+const CourseCard = ({ course, activeTab, isMobile = false, index, onClick,studentCount }) => {
+
+  console.log(studentCount)
 
 
   const {discount}=course
@@ -48,7 +50,7 @@ const CourseCard = ({ course, activeTab, isMobile = false, index, onClick }) => 
         </p>
         <div className="flex justify-between text-sm text-gray-600 mb-2">
           <span>⏳ {course.duration}</span>
-          <span>🎓 {getRandom(50, 500)} Students</span>
+          {/* <span>🎓 {studentCount} Students</span> */}
         </div>
         <hr className="my-3 border-gray-200" />
         <div className="flex justify-between items-center">
