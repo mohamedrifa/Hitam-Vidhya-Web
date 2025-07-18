@@ -71,7 +71,7 @@ const LearningPathways = () => {
               transition={{ type: "spring", stiffness: 200 }}
             />
             <div className="max-w-md text-left">
-              <h3 className="text-green-600 text-[16px] font-bold mb-2">
+              <h3 className="text-green-600 text-[20px] font-bold mb-2">
                 {item.title}
               </h3>
               <p className="text-gray-700 text-[14px] leading-relaxed text-justify">
