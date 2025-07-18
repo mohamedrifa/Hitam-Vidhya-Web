@@ -38,7 +38,7 @@ const pathways = [
 
 const LearningPathways = () => {
   return (
-    <section className=" py-16 px-4 flex flex-col items-center">
+    <section className=" py-16 px-8 flex flex-col items-center">
       {/* Header */}
       <div className="text-center max-w-4xl mb-12">
         <p className="text-green-600 text-[14px] font-semibold mb-2">
@@ -71,7 +71,7 @@ const LearningPathways = () => {
               transition={{ type: "spring", stiffness: 200 }}
             />
             <div className="max-w-md text-left">
-              <h3 className="text-green-600 text-[16px] font-bold mb-2">
+              <h3 className="text-green-600 text-[20px] font-bold mb-2">
                 {item.title}
               </h3>
               <p className="text-gray-700 text-[14px] leading-relaxed text-justify">

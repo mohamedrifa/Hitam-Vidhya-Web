@@ -3,7 +3,6 @@ import { motion, useAnimation, useInView } from "framer-motion";
 
 const StepSection = () => {
   const sectionRef = useRef(null);
-  const videoRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true });
   const controls = useAnimation();
 
@@ -47,6 +46,8 @@ const StepSection = () => {
         From personal growth to career advancement and professional development, ignite
         your path to success today.
       </motion.p>
+
+      {/* Desktop Section */}
       <div className="hidden [@media(min-width:1051px)]:flex relative w-full h-[620px] items-center justify-center pb-28">
         <motion.img
           src="./vid-sec/Circle.png"
@@ -62,33 +63,23 @@ const StepSection = () => {
           transition={{ delay: 0.8 }}
         >
           <div className="rounded-xl overflow-hidden shadow-lg md:mr-16 max-w-[700px] w-full">
-            <div style={{ 
-  position: 'relative', 
-  paddingBottom: '177.78%', 
-  height: 0, 
-  overflow: 'hidden', 
-  maxWidth: '100%' 
-}}>
-  
-</div>
+            {/* You can add your actual video or image here */}
           </div>
         </motion.div>
       </div>
+
+      {/* Mobile Section */}
       <div className="flex [@media(min-width:1051px)]:hidden w-full items-center justify-center">
         <motion.div
           className="relative z-10 w-full max-w-sm sm:max-w-md px-2"
           variants={{ hidden: { opacity: 0, y: 40 }, visible: { opacity: 1, y: 0 } }}
           transition={{ delay: 0.8 }}
         >
-          <div className="rounded-xl overflow-hidden shadow-lg relative">
-            <video
-              ref={videoRef}
-              src="./vid-sec/video.mp4"
-              controls
-              playsInline
-              className="w-full h-auto aspect-[9/16] object-cover"
-            />
-          </div>
+          <img
+            src="/vid-sec/mobile_circle.png"
+            alt="Mobile Visual"
+            className="w-full h-auto object-cover"
+          />
         </motion.div>
       </div>
     </motion.section>

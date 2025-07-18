@@ -53,7 +53,6 @@ function Footer() {
 
   return (
     <footer className="text-sm text-white bg-[#048004] relative w-full">
-      {/* ======== Desktop Layout ======== */}
       <div className="hidden md:block">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="bg-white rounded-br-[87px] h-[150px] rounded-tl-sm px-6 py-3 w-[450px] shadow-md">

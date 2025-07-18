@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import CourseCard from "../CourseCard";
+import SkeletonCard from "../loader/SkeletonCard.jsx";
 import axios from "axios";
 
 const chunkArray = (arr, size = 3) =>
@@ -10,40 +11,46 @@ const chunkArray = (arr, size = 3) =>
   );
 
 const NineCourses = () => {
-  const [courseListIT, setCourseListIT] = useState([]);
-  const [courseListNON, setCourseListNON] = useState([]);
+  const [courseList, setCourseList] = useState([]);
   const [activeTab, setActiveTab] = useState("IT");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
   const navigate = useNavigate();
 
-  const API_URL = import.meta.env.VITE_API_URL;
+  const filteredCourses = courseList.filter(item =>
+    activeTab === "IT" ? item.category === "IT" : item.category === "NON IT"
+  );
+  const courseRows = chunkArray(filteredCourses, 3);
 
-  async function fetchData() {
+  const fetchCourses = async () => {
+    setLoading(true);
+    setError(null);
+
     try {
-      const [itRes, nonItRes] = await Promise.all([
-        axios.get(`${API_URL}/courses`, { params: { limit: 9, category: "IT" } }),
-        axios.get(`${API_URL}/courses`, { params: { limit: 9, category: "NON IT" } }),
-      ]);
-      setCourseListIT(itRes.data.data);
-      setCourseListNON(nonItRes.data.data);
+      const API_URL = import.meta.env.VITE_API_URL;
+      const response = await axios.get(`${API_URL}/courses`, {
+        params: {
+          page: 1,
+          limit: 9,
+          category: activeTab
+        }
+      });
+
+      setCourseList(response.data.data);
     } catch (err) {
-      console.error(err);
+      console.error("Error fetching courses:", err);
+      setError("Failed to load courses.");
+    } finally {
+      setLoading(false);
     }
-  }
+  };
 
   useEffect(() => {
-    fetchData();
-  }, []);
-
-  const courses = activeTab === "IT" ? courseListIT : courseListNON;
-  const courseRows = chunkArray(courses, 3);
-
-
-  console.log(courseListIT);
-
+    fetchCourses();
+  }, [activeTab]);
 
   return (
-    <section className="max-w-7xl mx-auto pl-2 py-10">
-      {/* Header */}
+    <section className="max-w-7xl mx-auto px-4 py-10">
       <div className="text-center mb-10">
         <h1 className="text-3xl md:text-4xl font-bold mb-2">
           READY TO REIMAGINE <br /> YOUR CAREER?
@@ -53,7 +60,6 @@ const NineCourses = () => {
         </p>
       </div>
 
-      {/* Tabs */}
       <div className="flex justify-center gap-6 mb-6 md:hidden">
         {["IT", "NON IT"].map((tab) => (
           <button
@@ -84,68 +90,122 @@ const NineCourses = () => {
         ))}
       </div>
 
-      <div className="border-t border-gray-400 w-3/4 mb-14 ml-36 hidden md:block"></div>
+      <div className="border-t border-gray-400 w-3/4 mb-14 mx-auto hidden md:block"></div>
 
-      {/* MOBILE */}
-      <div className="md:hidden space-y-2">
-        {[0, 1, 2].map((rowIndex) => (
-          <motion.div
-            key={rowIndex}
-            initial={{ opacity: 0, y: 60 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-          >
-            <div
-              className="flex gap-2 overflow-x-auto pb-2 pt-5"
-              style={{
-                scrollbarWidth: "none",
-                msOverflowStyle: "none",
-                WebkitOverflowScrolling: "touch",
-                scrollSnapType: "x mandatory",
-              }}
-            >
-              {courses
-                .filter((_, i) => i % 2 === rowIndex)
-                .map((course, index) => (
+      {/* Loader */}
+      {loading ? (
+        <>
+          <div className="md:hidden space-y-10">
+            {[0, 1, 2].map((rowIndex) => (
+              <div key={rowIndex} className="flex gap-4 overflow-x-auto pb-2 pt-5">
+                {[...Array(3)].map((_, index) => (
+                  <SkeletonCard key={index} isMobile />
+                ))}
+              </div>
+            ))}
+          </div>
+
+          <div className="hidden md:block space-y-12">
+            {[...Array(3)].map((_, rowIndex) => (
+              <div
+                key={rowIndex}
+                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
+              >
+                {[...Array(3)].map((_, index) => (
+                  <SkeletonCard key={index} />
+                ))}
+              </div>
+            ))}
+          </div>
+        </>
+      ) : error ? (
+        <div className="text-center py-10 text-red-500">{error}</div>
+      ) : filteredCourses.length === 0 ? (
+        <>
+          <div className="md:hidden space-y-10">
+            {[0, 1, 2].map((rowIndex) => (
+              <div key={rowIndex} className="flex gap-4 overflow-x-auto pb-2 pt-5">
+                {[...Array(3)].map((_, index) => (
+                  <SkeletonCard key={index} isMobile />
+                ))}
+              </div>
+            ))}
+          </div>
+
+          <div className="hidden md:block space-y-12">
+            {[...Array(3)].map((_, rowIndex) => (
+              <div
+                key={rowIndex}
+                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
+              >
+                {[...Array(3)].map((_, index) => (
+                  <SkeletonCard key={index} />
+                ))}
+              </div>
+            ))}
+          </div>
+        </>
+      ) : (
+        <>
+          <div className="md:hidden space-y-10">
+            {[0, 1, 2].map((rowIndex) => (
+              <motion.div
+                key={rowIndex}
+                initial={{ opacity: 0, y: 60 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.6, ease: "easeOut" }}
+              >
+                <div
+                  className="flex gap-4 overflow-x-auto pb-2 pt-5"
+                  style={{
+                    scrollbarWidth: "none",
+                    msOverflowStyle: "none",
+                    WebkitOverflowScrolling: "touch",
+                    scrollSnapType: "x mandatory",
+                  }}
+                >
+                  {filteredCourses
+                    .filter((_, i) => i % 3 === rowIndex)
+                    .map((course, index) => (
+                      <CourseCard
+                        key={course._id}
+                        course={course}
+                        activeTab={activeTab}
+                        isMobile
+                        index={index}
+                        onClick={() => navigate(`/course-overview/${course._id}`)}
+                      />
+                    ))}
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="hidden md:block space-y-12">
+            {courseRows.map((row, rowIndex) => (
+              <motion.div
+                key={rowIndex}
+                initial={{ opacity: 0, y: 60 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.6, ease: "easeOut" }}
+                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
+              >
+                {row.map((course) => (
                   <CourseCard
-                    key={index}
+                    key={course._id}
                     course={course}
                     activeTab={activeTab}
-                    isMobile
-                    index={index}
                     onClick={() => navigate(`/course-overview/${course._id}`)}
                   />
                 ))}
-            </div>
-          </motion.div>
-        ))}
-      </div>
-
-      {/* DESKTOP */}
-      <div className="hidden md:block space-y-12">
-        {courseRows.map((row, rowIndex) => (
-          <motion.div
-            key={rowIndex}
-            initial={{ opacity: 0, y: 60 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
-          >
-            {row.map((course, index) => (
-              <CourseCard
-                key={index}
-                course={course}
-                activeTab={activeTab}
-                onClick={() => navigate(`/course-overview/${course._id}`)}
-              />
+              </motion.div>
             ))}
-          </motion.div>
-        ))}
-      </div>
+          </div>
+        </>
+      )}
 
-      {/* Action Button */}
       <div className="mt-10 text-center">
         <button
           onClick={() => navigate("/all-course")}
