@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import CourseCard from "../CourseCard";
 import SkeletonCard from "../loader/SkeletonCard.jsx";
 import axios from "axios";
-import Loader from "../loader/Loader.jsx";
+
 
 const getRandom = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
 
@@ -67,9 +67,7 @@ const CoursesSection = () => {
     fetchCourses();
   }, [activeTab]);
 
-  const filteredCourses = courseList?.filter(item =>
-    activeTab === "IT" ? item.category === "IT" : item.category === "NON IT"
-  );
+  
 
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
@@ -130,7 +128,7 @@ const CoursesSection = () => {
       )}
 
       {/* If no courses but not loading */}
-      {!loading && !error && filteredCourses.length === 0 && (
+      {!loading && !error && courseList.length === 0 && (
         <div className="text-center py-10 text-gray-500">No courses found.</div>
       )}
 
@@ -153,7 +151,7 @@ const CoursesSection = () => {
                 scrollSnapType: "x mandatory",
               }}
             >
-              {filteredCourses
+              {courseList
                 .filter((_, i) => i % 3 === rowIndex)
                 .map((course, index) => (
                   <CourseCard
@@ -173,7 +171,7 @@ const CoursesSection = () => {
 
       {/* DESKTOP COURSES */}
       <div className="hidden md:block space-y-12">
-        {[...Array(Math.ceil(filteredCourses.length / 3))].map((_, rowIndex) => (
+        {[...Array(Math.ceil(courseList.length / 3))].map((_, rowIndex) => (
           <motion.div
             key={rowIndex}
             initial={{ opacity: 0, y: 60 }}
@@ -182,7 +180,7 @@ const CoursesSection = () => {
             transition={{ duration: 0.6, ease: "easeOut" }}
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
           >
-            {filteredCourses
+            {courseList
               .slice(rowIndex * 3, rowIndex * 3 + 3)
               .map((course) => (
                 <CourseCard

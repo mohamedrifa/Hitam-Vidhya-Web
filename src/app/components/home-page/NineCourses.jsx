@@ -44,11 +44,9 @@ const NineCourses = () => {
     fetchCourses();
   }, [activeTab]);
 
-  const filteredCourses = courseList.filter(item =>
-    activeTab === "IT" ? item.category === "IT" : item.category === "NON IT"
-  );
+  
 
-  const courseRows = chunkArray(filteredCourses, 3);
+  const courseRows = chunkArray(courseList, 3);
 
   return (
     <section className="max-w-7xl mx-auto px-4 py-10">
@@ -131,7 +129,7 @@ const NineCourses = () => {
             Retry
           </button>
         </div>
-      ) : filteredCourses.length === 0 ? (
+      ) : courseList.length === 0 ? (
         <div className="text-center py-10 text-gray-500">
           No {activeTab} courses found.
         </div>
@@ -156,7 +154,7 @@ const NineCourses = () => {
                     scrollSnapType: "x mandatory",
                   }}
                 >
-                  {filteredCourses
+                  {courseList
                     .filter((_, i) => i % 3 === rowIndex)
                     .map((course, index) => (
                       <CourseCard
