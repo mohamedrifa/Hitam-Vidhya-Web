@@ -5,7 +5,6 @@ import CourseCard from "../CourseCard";
 import SkeletonCard from "../loader/SkeletonCard.jsx";
 import axios from "axios";
 
-
 const getRandom = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
 
 const CoursesSection = () => {
@@ -37,7 +36,7 @@ const CoursesSection = () => {
 
       const { data = [], pagination: resPagination = {} } = response.data || {};
 
-      setCourseList(prev => page === 1 ? data : [...prev, ...data]);
+      setCourseList((prev) => (page === 1 ? data : [...prev, ...data]));
       setPagination({
         page: resPagination.page || page,
         limit: resPagination.limit || limit,
@@ -67,8 +66,6 @@ const CoursesSection = () => {
     fetchCourses();
   }, [activeTab]);
 
-  
-
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
       {/* Header */}
@@ -81,7 +78,7 @@ const CoursesSection = () => {
         </p>
       </div>
 
-      {/* Tabs */}
+     
       <div className="flex justify-center gap-6 mb-6 md:hidden">
         {["IT", "NON IT"].map((tab) => (
           <button
@@ -128,7 +125,7 @@ const CoursesSection = () => {
       )}
 
       {/* If no courses but not loading */}
-      {!loading && !error && courseList.length === 0 && (
+      {!loading && !error && Array.isArray(courseList) && courseList.length === 0 && (
         <div className="text-center py-10 text-gray-500">No courses found.</div>
       )}
 
@@ -151,19 +148,21 @@ const CoursesSection = () => {
                 scrollSnapType: "x mandatory",
               }}
             >
-              {courseList
-                .filter((_, i) => i % 3 === rowIndex)
-                .map((course, index) => (
-                  <CourseCard
-                    key={course._id}
-                    course={course}
-                    activeTab={activeTab}
-                    studentCount={getRandom(50, 500)}
-                    isMobile
-                    index={index}
-                    onClick={() => navigate(`/course-overview/${course._id}`)}
-                  />
-                ))}
+              {Array.isArray(courseList)
+                ? courseList
+                    .filter((_, i) => i % 3 === rowIndex)
+                    .map((course, index) => (
+                      <CourseCard
+                        key={course._id}
+                        course={course}
+                        activeTab={activeTab}
+                        studentCount={getRandom(50, 500)}
+                        isMobile
+                        index={index}
+                        onClick={() => navigate(`/course-overview/${course._id}`)}
+                      />
+                    ))
+                : null}
             </div>
           </motion.div>
         ))}
@@ -171,27 +170,28 @@ const CoursesSection = () => {
 
       {/* DESKTOP COURSES */}
       <div className="hidden md:block space-y-12">
-        {[...Array(Math.ceil(courseList.length / 3))].map((_, rowIndex) => (
-          <motion.div
-            key={rowIndex}
-            initial={{ opacity: 0, y: 60 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
-          >
-            {courseList
-              .slice(rowIndex * 3, rowIndex * 3 + 3)
-              .map((course) => (
-                <CourseCard
-                  key={course._id}
-                  course={course}
-                  activeTab={activeTab}
-                  onClick={() => navigate(`/course-overview/${course._id}`)}
-                />
-              ))}
-          </motion.div>
-        ))}
+        {Array.isArray(courseList) &&
+          [...Array(Math.ceil(courseList.length / 3))].map((_, rowIndex) => (
+            <motion.div
+              key={rowIndex}
+              initial={{ opacity: 0, y: 60 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.6, ease: "easeOut" }}
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
+            >
+              {courseList
+                .slice(rowIndex * 3, rowIndex * 3 + 3)
+                .map((course) => (
+                  <CourseCard
+                    key={course._id}
+                    course={course}
+                    activeTab={activeTab}
+                    onClick={() => navigate(`/course-overview/${course._id}`)}
+                  />
+                ))}
+            </motion.div>
+          ))}
       </div>
 
       {/* Load More */}

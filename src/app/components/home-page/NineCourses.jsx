@@ -5,6 +5,7 @@ import CourseCard from "../CourseCard";
 import SkeletonCard from "../loader/SkeletonCard.jsx";
 import axios from "axios";
 
+// Chunk array into groups of 3
 const chunkArray = (arr, size = 3) =>
   Array.from({ length: Math.ceil(arr.length / size) }, (_, i) =>
     arr.slice(i * size, i * size + size)
@@ -44,9 +45,7 @@ const NineCourses = () => {
     fetchCourses();
   }, [activeTab]);
 
-  
-
-  const courseRows = chunkArray(courseList, 3);
+  const courseRows = Array.isArray(courseList) ? chunkArray(courseList, 3) : [];
 
   return (
     <section className="max-w-7xl mx-auto px-4 py-10">
@@ -93,7 +92,7 @@ const NineCourses = () => {
 
       <div className="border-t border-gray-400 w-3/4 mb-14 mx-auto hidden md:block"></div>
 
-      {/* Loading State */}
+      {/* Loading */}
       {loading ? (
         <>
           <div className="md:hidden space-y-10">
@@ -154,18 +153,22 @@ const NineCourses = () => {
                     scrollSnapType: "x mandatory",
                   }}
                 >
-                  {courseList
-                    .filter((_, i) => i % 3 === rowIndex)
-                    .map((course, index) => (
-                      <CourseCard
-                        key={course._id}
-                        course={course}
-                        activeTab={activeTab}
-                        isMobile
-                        index={index}
-                        onClick={() => navigate(`/course-overview/${course._id}`)}
-                      />
-                    ))}
+                  {Array.isArray(courseList)
+                    ? courseList
+                        .filter((_, i) => i % 3 === rowIndex)
+                        .map((course, index) => (
+                          <CourseCard
+                            key={course._id}
+                            course={course}
+                            activeTab={activeTab}
+                            isMobile
+                            index={index}
+                            onClick={() =>
+                              navigate(`/course-overview/${course._id}`)
+                            }
+                          />
+                        ))
+                    : null}
                 </div>
               </motion.div>
             ))}
