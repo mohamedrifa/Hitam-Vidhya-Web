@@ -5,13 +5,7 @@ import CourseCard from "../CourseCard";
 import SkeletonCard from "../loader/SkeletonCard.jsx";
 import axios from "axios";
 
-const chunkArray = (arr, size = 3) =>
-  Array.from({ length: Math.ceil(arr.length / size) }, (_, i) =>
-    arr.slice(i * size, i * size + size)
-  );
-
 const getRandom = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
-
 
 const CoursesSection = () => {
   const [courseList, setCourseList] = useState([]);
@@ -21,15 +15,10 @@ const CoursesSection = () => {
   const [pagination, setPagination] = useState({
     page: 1,
     limit: 9,
-    hasMore: true
+    hasMore: true,
   });
 
   const navigate = useNavigate();
-
-  const filteredCourses = courseList.filter(item =>
-    activeTab === "IT" ? item.category === "IT" : item.category === "NON IT"
-  );
-  const courseRows = chunkArray(filteredCourses, 3);
 
   const fetchCourses = async (page = 1, limit = 9) => {
     setLoading(true);
@@ -41,17 +30,17 @@ const CoursesSection = () => {
         params: {
           page,
           limit,
-          category: activeTab
-        }
+          category: activeTab,
+        },
       });
 
-      const { data, pagination: resPagination } = response.data;
+      const { data = [], pagination: resPagination = {} } = response.data || {};
 
-      setCourseList(prev => page === 1 ? data : [...prev, ...data]);
+      setCourseList((prev) => (page === 1 ? data : [...prev, ...data]));
       setPagination({
-        page: resPagination.page,
-        limit: resPagination.limit,
-        hasMore: resPagination.hasNextPage
+        page: resPagination.page || page,
+        limit: resPagination.limit || limit,
+        hasMore: resPagination.hasNextPage || false,
       });
     } catch (err) {
       console.error("Error fetching courses:", err);
@@ -78,7 +67,7 @@ const CoursesSection = () => {
   }, [activeTab]);
 
   return (
-    <section className="max-w-7xl mx-auto px-4 py-10">
+    <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
       {/* Header */}
       <div className="text-center mb-10">
         <h1 className="text-3xl md:text-4xl font-bold mb-2">
@@ -89,7 +78,7 @@ const CoursesSection = () => {
         </p>
       </div>
 
-      {/* Tabs */}
+     
       <div className="flex justify-center gap-6 mb-6 md:hidden">
         {["IT", "NON IT"].map((tab) => (
           <button
@@ -122,31 +111,6 @@ const CoursesSection = () => {
 
       <div className="border-t border-gray-400 w-3/4 mb-14 mx-auto hidden md:block"></div>
 
-      {/* Skeleton Loader (Initial Load Only) */}
-      {loading && pagination.page === 1 && (
-        <>
-          <div className="md:hidden space-y-10">
-            {[0, 1, 2].map((rowIndex) => (
-              <div key={rowIndex} className="flex gap-4 overflow-x-auto pb-2 pt-5">
-                {[...Array(3)].map((_, index) => (
-                  <SkeletonCard key={index} isMobile />
-                ))}
-              </div>
-            ))}
-          </div>
-
-          <div className="hidden md:block space-y-12">
-            {[...Array(3)].map((_, rowIndex) => (
-              <div key={rowIndex} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                {[...Array(3)].map((_, index) => (
-                  <SkeletonCard key={index} />
-                ))}
-              </div>
-            ))}
-          </div>
-        </>
-      )}
-
       {/* Error */}
       {error && (
         <div className="text-center py-10 text-red-500">
@@ -160,8 +124,8 @@ const CoursesSection = () => {
         </div>
       )}
 
-      {/* If no courses but not loading (empty case) */}
-      {!loading && !error && filteredCourses.length === 0 && (
+      {/* If no courses but not loading */}
+      {!loading && !error && Array.isArray(courseList) && courseList.length === 0 && (
         <div className="text-center py-10 text-gray-500">No courses found.</div>
       )}
 
@@ -176,7 +140,7 @@ const CoursesSection = () => {
             transition={{ duration: 0.6, ease: "easeOut" }}
           >
             <div
-              className="flex gap-4 overflow-x-auto pb-2 pt-5"
+              className="flex gap-4 overflow-x-auto pb-2 pt-5 scrollbar-hide"
               style={{
                 scrollbarWidth: "none",
                 msOverflowStyle: "none",
@@ -184,19 +148,21 @@ const CoursesSection = () => {
                 scrollSnapType: "x mandatory",
               }}
             >
-              {filteredCourses
-                .filter((_, i) => i % 3 === rowIndex)
-                .map((course, index) => (
-                  <CourseCard
-                    key={course._id}
-                    course={course}
-                    activeTab={activeTab}
-                    studentCount={getRandom(50,500)}
-                    isMobile
-                    index={index}
-                    onClick={() => navigate(`/course-overview/${course._id}`)}
-                  />
-                ))}
+              {Array.isArray(courseList)
+                ? courseList
+                    .filter((_, i) => i % 3 === rowIndex)
+                    .map((course, index) => (
+                      <CourseCard
+                        key={course._id}
+                        course={course}
+                        activeTab={activeTab}
+                        studentCount={getRandom(50, 500)}
+                        isMobile
+                        index={index}
+                        onClick={() => navigate(`/course-overview/${course._id}`)}
+                      />
+                    ))
+                : null}
             </div>
           </motion.div>
         ))}
@@ -204,25 +170,28 @@ const CoursesSection = () => {
 
       {/* DESKTOP COURSES */}
       <div className="hidden md:block space-y-12">
-        {courseRows.map((row, rowIndex) => (
-          <motion.div
-            key={rowIndex}
-            initial={{ opacity: 0, y: 60 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
-          >
-            {row.map((course) => (
-              <CourseCard
-                key={course._id}
-                course={course}
-                activeTab={activeTab}
-                onClick={() => navigate(`/course-overview/${course._id}`)}
-              />
-            ))}
-          </motion.div>
-        ))}
+        {Array.isArray(courseList) &&
+          [...Array(Math.ceil(courseList.length / 3))].map((_, rowIndex) => (
+            <motion.div
+              key={rowIndex}
+              initial={{ opacity: 0, y: 60 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.6, ease: "easeOut" }}
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
+            >
+              {courseList
+                .slice(rowIndex * 3, rowIndex * 3 + 3)
+                .map((course) => (
+                  <CourseCard
+                    key={course._id}
+                    course={course}
+                    activeTab={activeTab}
+                    onClick={() => navigate(`/course-overview/${course._id}`)}
+                  />
+                ))}
+            </motion.div>
+          ))}
       </div>
 
       {/* Load More */}
@@ -238,7 +207,6 @@ const CoursesSection = () => {
             {loading && pagination.page > 1 ? "Loading..." : `More ${activeTab} Courses`}
           </button>
 
-          {/* Inline Loader while fetching more */}
           {loading && pagination.page > 1 && (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full max-w-6xl px-4">
               {[...Array(3)].map((_, index) => (

@@ -5,6 +5,7 @@ import CourseCard from "../CourseCard";
 import SkeletonCard from "../loader/SkeletonCard.jsx";
 import axios from "axios";
 
+// Chunk array into groups of 3
 const chunkArray = (arr, size = 3) =>
   Array.from({ length: Math.ceil(arr.length / size) }, (_, i) =>
     arr.slice(i * size, i * size + size)
@@ -17,11 +18,6 @@ const NineCourses = () => {
   const [error, setError] = useState(null);
   const navigate = useNavigate();
 
-  const filteredCourses = courseList.filter(item =>
-    activeTab === "IT" ? item.category === "IT" : item.category === "NON IT"
-  );
-  const courseRows = chunkArray(filteredCourses, 3);
-
   const fetchCourses = async () => {
     setLoading(true);
     setError(null);
@@ -32,11 +28,11 @@ const NineCourses = () => {
         params: {
           page: 1,
           limit: 9,
-          category: activeTab
-        }
+          category: activeTab,
+        },
       });
 
-      setCourseList(response.data.data);
+      setCourseList(response.data?.data || []);
     } catch (err) {
       console.error("Error fetching courses:", err);
       setError("Failed to load courses.");
@@ -49,8 +45,11 @@ const NineCourses = () => {
     fetchCourses();
   }, [activeTab]);
 
+  const courseRows = Array.isArray(courseList) ? chunkArray(courseList, 3) : [];
+
   return (
     <section className="max-w-7xl mx-auto px-4 py-10">
+      {/* Header */}
       <div className="text-center mb-10">
         <h1 className="text-3xl md:text-4xl font-bold mb-2">
           READY TO REIMAGINE <br /> YOUR CAREER?
@@ -60,6 +59,7 @@ const NineCourses = () => {
         </p>
       </div>
 
+      {/* Tabs */}
       <div className="flex justify-center gap-6 mb-6 md:hidden">
         {["IT", "NON IT"].map((tab) => (
           <button
@@ -92,7 +92,7 @@ const NineCourses = () => {
 
       <div className="border-t border-gray-400 w-3/4 mb-14 mx-auto hidden md:block"></div>
 
-      {/* Loader */}
+      {/* Loading */}
       {loading ? (
         <>
           <div className="md:hidden space-y-10">
@@ -119,34 +119,22 @@ const NineCourses = () => {
           </div>
         </>
       ) : error ? (
-        <div className="text-center py-10 text-red-500">{error}</div>
-      ) : filteredCourses.length === 0 ? (
-        <>
-          <div className="md:hidden space-y-10">
-            {[0, 1, 2].map((rowIndex) => (
-              <div key={rowIndex} className="flex gap-4 overflow-x-auto pb-2 pt-5">
-                {[...Array(3)].map((_, index) => (
-                  <SkeletonCard key={index} isMobile />
-                ))}
-              </div>
-            ))}
-          </div>
-
-          <div className="hidden md:block space-y-12">
-            {[...Array(3)].map((_, rowIndex) => (
-              <div
-                key={rowIndex}
-                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
-              >
-                {[...Array(3)].map((_, index) => (
-                  <SkeletonCard key={index} />
-                ))}
-              </div>
-            ))}
-          </div>
-        </>
+        <div className="text-center py-10 text-red-500">
+          {error}
+          <button
+            onClick={fetchCourses}
+            className="ml-4 text-green-600 hover:underline"
+          >
+            Retry
+          </button>
+        </div>
+      ) : courseList.length === 0 ? (
+        <div className="text-center py-10 text-gray-500">
+          No {activeTab} courses found.
+        </div>
       ) : (
         <>
+          {/* Mobile */}
           <div className="md:hidden space-y-10">
             {[0, 1, 2].map((rowIndex) => (
               <motion.div
@@ -165,23 +153,28 @@ const NineCourses = () => {
                     scrollSnapType: "x mandatory",
                   }}
                 >
-                  {filteredCourses
-                    .filter((_, i) => i % 3 === rowIndex)
-                    .map((course, index) => (
-                      <CourseCard
-                        key={course._id}
-                        course={course}
-                        activeTab={activeTab}
-                        isMobile
-                        index={index}
-                        onClick={() => navigate(`/course-overview/${course._id}`)}
-                      />
-                    ))}
+                  {Array.isArray(courseList)
+                    ? courseList
+                        .filter((_, i) => i % 3 === rowIndex)
+                        .map((course, index) => (
+                          <CourseCard
+                            key={course._id}
+                            course={course}
+                            activeTab={activeTab}
+                            isMobile
+                            index={index}
+                            onClick={() =>
+                              navigate(`/course-overview/${course._id}`)
+                            }
+                          />
+                        ))
+                    : null}
                 </div>
               </motion.div>
             ))}
           </div>
 
+          {/* Desktop */}
           <div className="hidden md:block space-y-12">
             {courseRows.map((row, rowIndex) => (
               <motion.div
@@ -206,6 +199,7 @@ const NineCourses = () => {
         </>
       )}
 
+      {/* View All Button */}
       <div className="mt-10 text-center">
         <button
           onClick={() => navigate("/all-course")}
