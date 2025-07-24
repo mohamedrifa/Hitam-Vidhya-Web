@@ -1,5 +1,4 @@
 import React from 'react';
-import { Triangle } from 'react-loader-spinner';
 
 const Loader = () => {
   return (
